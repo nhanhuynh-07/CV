@@ -102,7 +102,7 @@ export default function Sidebar() {
     <aside className={`sidebar ${collapsed ? 'sidebar-collapsed' : ''}`}>
       <div className="sidebar-logo">
         <div className="sidebar-logo-icon">
-          <Zap size={18} />
+          <img src="/logo/logo.png" alt="logo" width={50} />
         </div>
         {!collapsed && (
           <div className="sidebar-logo-text">CTY <span>CAMBODIA</span></div>
