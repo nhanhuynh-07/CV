@@ -49,7 +49,7 @@ function CategorySkillSection({ resumeId, initialIndustry = '', initialTags = []
     setLoading(true);
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch('http://localhost:5000/api/candidates/categories-skills', {
+      const res = await fetch('http://localhost:5000/api/resumes/categories-skills', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

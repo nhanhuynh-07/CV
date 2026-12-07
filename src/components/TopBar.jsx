@@ -43,20 +43,27 @@ export default function TopBar({ pathname }) {
 
   return (
     <header className="topbar">
-      <h1 className="topbar-title" style={{ fontSize: 'var(--font-size-lg)' }}>
+      <h1 className="topbar-title">
         {title}
       </h1>
 
+      {/* Divider */}
+      <div style={{ width: 1, height: 22, background: 'var(--color-gray-200)', flexShrink: 0 }} />
+
       {/* Search */}
       <div className="topbar-search">
-        <Search className="topbar-search-icon" />
-        <input type="text" placeholder="Tìm kiếm..." />
+        <Search className="topbar-search-icon" size={14} />
+        <input type="text" placeholder="Tìm kiếm nhanh..." />
       </div>
 
       {/* Actions */}
-      <div className="topbar-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+      <div className="topbar-actions">
         {currentRole === 'employer' && (
-          <Link to="/employer/jobs/new" className="btn btn-primary btn-sm" style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+          <Link
+            to="/employer/jobs/new"
+            className="btn btn-primary btn-sm"
+            style={{ borderRadius: '8px', gap: '4px' }}
+          >
             <Plus size={14} /> Đăng tin
           </Link>
         )}
@@ -68,25 +75,27 @@ export default function TopBar({ pathname }) {
           title="Thông báo"
           style={{ position: 'relative' }}
         >
-          <Bell size={18} />
+          <Bell size={17} />
           {unreadNotificationsCount > 0 && (
             <span
               style={{
                 position: 'absolute',
                 top: '-4px',
                 right: '-4px',
-                background: '#ef4444',
+                background: 'linear-gradient(135deg, var(--color-danger), #be123c)',
                 color: '#ffffff',
-                fontSize: '11px',
+                fontSize: '9px',
                 fontWeight: '700',
                 minWidth: '16px',
                 height: '16px',
-                borderRadius: '8px',
+                borderRadius: '9px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 padding: '0 4px',
-                lineHeight: 1
+                lineHeight: 1,
+                border: '2px solid white',
+                boxShadow: '0 2px 6px rgba(244,63,94,0.4)',
               }}
             >
               {unreadNotificationsCount}
@@ -98,22 +107,34 @@ export default function TopBar({ pathname }) {
         {token ? (
           <button
             onClick={handleLogout}
-            className="btn btn-sm"
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '0.25rem',
+              gap: '6px',
               cursor: 'pointer',
-              background: '#f1f5f9',
-              border: '1px solid #cbd5e1',
-              borderRadius: '6px',
-              padding: '6px 12px',
+              background: 'var(--color-white)',
+              border: '1px solid var(--color-gray-200)',
+              borderRadius: 'var(--radius-lg)',
+              padding: '7px 14px',
               fontSize: '13px',
-              color: '#334155'
+              fontWeight: '600',
+              color: 'var(--color-gray-600)',
+              fontFamily: 'var(--font-body)',
+              transition: 'all 0.15s ease',
             }}
             title="Đăng xuất"
+            onMouseEnter={e => {
+              e.currentTarget.style.background = '#fff1f2';
+              e.currentTarget.style.borderColor = '#fecdd3';
+              e.currentTarget.style.color = 'var(--color-danger)';
+            }}
+            onMouseLeave={e => {
+              e.currentTarget.style.background = 'var(--color-white)';
+              e.currentTarget.style.borderColor = 'var(--color-gray-200)';
+              e.currentTarget.style.color = 'var(--color-gray-600)';
+            }}
           >
-            <LogOut size={15} /> Đăng xuất
+            <LogOut size={13} /> Đăng xuất
           </button>
         ) : (
           <Link
@@ -122,15 +143,12 @@ export default function TopBar({ pathname }) {
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '0.25rem',
+              gap: '6px',
               textDecoration: 'none',
-              padding: '6px 14px',
-              borderRadius: '6px',
-              fontSize: '13px',
-              fontWeight: '500'
+              borderRadius: 'var(--radius-lg)',
             }}
           >
-            <LogIn size={15} /> Đăng nhập
+            <LogIn size={13} /> Đăng nhập
           </Link>
         )}
       </div>

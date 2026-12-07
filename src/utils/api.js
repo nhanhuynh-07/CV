@@ -1,143 +1,134 @@
-// =============================================
-// API Service - Kết nối React với Backend
-// =============================================
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-
-const getToken = () => localStorage.getItem('token');
-
-async function request(endpoint, options = {}) {
-  const token = getToken();
-  const config = {
-    headers: {
-      'Content-Type': 'application/json',
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...options.headers,
-    },
-    ...options,
+const fetchWithAuth = async (endpoint, options = {}) => {
+  const token = localStorage.getItem('token');
+  const headers = {
+    'Content-Type': 'application/json',
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    ...options.headers,
   };
 
-  const response = await fetch(`${BASE_URL}${endpoint}`, config);
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(data.error || `Lỗi ${response.status}`);
+  // Nếu upload file (FormData) thì không set Content-Type để trình duyệt tự xử lý boundary
+  if (options.body instanceof FormData) {
+    delete headers['Content-Type'];
   }
-  return data;
-}
 
-// =============================================
-// AUTH
-// =============================================
+  const res = await fetch(`${API_URL}${endpoint}`, { ...options, headers });
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.error || errorData.message || 'Lỗi kết nối API');
+  }
+  return res.json();
+};
+
 export const authApi = {
-  login: (email, password) =>
-    request('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) }),
-  register: (data) =>
-    request('/auth/register', { method: 'POST', body: JSON.stringify(data) }),
-  getMe: () => request('/auth/me'),
+  login: (credentials) => fetchWithAuth('/auth/login', { method: 'POST', body: JSON.stringify(credentials) }),
+  register: (data) => fetchWithAuth('/auth/register', { method: 'POST', body: JSON.stringify(data) }),
+  getMe: () => fetchWithAuth('/auth/me')
 };
 
-// =============================================
-// JOBS
-// =============================================
 export const jobsApi = {
-  getAll: (params = {}) => {
-    const query = new URLSearchParams(params).toString();
-    return request(`/jobs?${query}`);
+  getAll: (params) => {
+    const filteredParams = Object.fromEntries(Object.entries(params || {}).filter(([_, v]) => v != null && v !== ''));
+    const query = new URLSearchParams(filteredParams).toString();
+    return fetchWithAuth(`/jobs${query ? `?${query}` : ''}`);
   },
-  getById: (id) => request(`/jobs/${id}`),
-  create: (data) => request('/jobs', { method: 'POST', body: JSON.stringify(data) }),
-  update: (id, data) => request(`/jobs/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
-  delete: (id) => request(`/jobs/${id}`, { method: 'DELETE' }),
+  getById: (id) => fetchWithAuth(`/jobs/${id}`),
+  create: (data) => fetchWithAuth('/jobs', { method: 'POST', body: JSON.stringify(data) }),
+  update: (id, data) => fetchWithAuth(`/jobs/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  delete: (id) => fetchWithAuth(`/jobs/${id}`, { method: 'DELETE' })
 };
 
-// =============================================
-// APPLICATIONS
-// =============================================
-export const applicationsApi = {
-  apply: (job_id, cover_letter) =>
-    request('/applications', { method: 'POST', body: JSON.stringify({ job_id, cover_letter }) }),
-  getMy: () => request('/applications/my'),
-  getEmployerApps: () => request('/applications/employer'),
-  updateStatus: (id, status) =>
-    request(`/applications/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }),
-};
-
-// =============================================
-// CANDIDATES
-// =============================================
 export const candidatesApi = {
-  getProfile: () => request('/candidates/profile'),
-  updateProfile: (data) =>
-    request('/candidates/profile', { method: 'PUT', body: JSON.stringify(data) }),
-  getSavedJobs: () => request('/candidates/saved-jobs'),
-  toggleSaveJob: (jobId) =>
-    request(`/candidates/saved-jobs/${jobId}`, { method: 'POST' }),
+  getSavedJobs: () => fetchWithAuth('/candidates/saved-jobs'),
+  toggleSaveJob: (jobId) => fetchWithAuth('/candidates/saved-jobs', {
+    method: 'POST',
+    body: JSON.stringify({ job_id: jobId })
+  }),
+  getProfile: () => fetchWithAuth('/candidates/profile'),
+  updateProfile: (data) => fetchWithAuth('/candidates/profile', { method: 'PUT', body: JSON.stringify(data) })
 };
 
-// =============================================
-// RESUMES (CV)
-// =============================================
-export const resumesApi = {
-  // Danh sách CV
-  getAll: () => request('/resumes'),
-
-  // Tạo CV mới
-  create: (title) =>
-    request('/resumes', { method: 'POST', body: JSON.stringify({ title }) }),
-
-  // Cập nhật CV
-  update: (id, data) =>
-    request(`/resumes/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
-
-  // Xóa CV
-  delete: (id) => request(`/resumes/${id}`, { method: 'DELETE' }),
-
-  // Đặt làm CV chính
-  setPrimary: (id) => request(`/resumes/${id}/set-primary`, { method: 'PATCH' }),
-
-  // ----- WORK EXPERIENCE -----
-  getExperiences: (resumeId) => request(`/resumes/${resumeId}/experiences`),
-  addExperience: (resumeId, data) =>
-    request(`/resumes/${resumeId}/experiences`, { method: 'POST', body: JSON.stringify(data) }),
-  updateExperience: (resumeId, id, data) =>
-    request(`/resumes/${resumeId}/experiences/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
-  deleteExperience: (resumeId, id) =>
-    request(`/resumes/${resumeId}/experiences/${id}`, { method: 'DELETE' }),
-
-  // ----- EDUCATION -----
-  getEducations: (resumeId) => request(`/resumes/${resumeId}/educations`),
-  addEducation: (resumeId, data) =>
-    request(`/resumes/${resumeId}/educations`, { method: 'POST', body: JSON.stringify(data) }),
-  updateEducation: (resumeId, id, data) =>
-    request(`/resumes/${resumeId}/educations/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
-  deleteEducation: (resumeId, id) =>
-    request(`/resumes/${resumeId}/educations/${id}`, { method: 'DELETE' }),
-
-  // ----- SKILLS -----
-  addSkill: (skill_name, level) =>
-    request('/resumes/skills/add', { method: 'POST', body: JSON.stringify({ skill_name, level }) }),
-  deleteSkill: (skillId) => request(`/resumes/skills/${skillId}`, { method: 'DELETE' }),
+export const applicationsApi = {
+  getAll: () => fetchWithAuth('/applications'),
+  getMy: () => fetchWithAuth('/applications/my'),
+  getEmployerApps: () => fetchWithAuth('/applications/employer'),
+  create: (data) => fetchWithAuth('/applications', { method: 'POST', body: data }),
+  updateStatus: (id, status) => fetchWithAuth(`/applications/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) })
 };
 
-// =============================================
-// NOTIFICATIONS
-// =============================================
+export const employersApi = {
+  getDashboard: () => fetchWithAuth('/employers/dashboard'),
+  getCompany: () => fetchWithAuth('/employers/company'),
+  updateCompany: (data) => fetchWithAuth('/employers/company', { method: 'PUT', body: JSON.stringify(data) })
+};
+
+export const adminApi = {
+  // Thống kê
+  getStats: () => fetchWithAuth('/admin/stats'),
+  getReports: () => fetchWithAuth('/admin/reports'),
+
+  // Người dùng
+  getUsers: (params) => {
+    const q = new URLSearchParams(Object.fromEntries(Object.entries(params || {}).filter(([,v]) => v != null && v !== ''))).toString();
+    return fetchWithAuth(`/admin/users${q ? `?${q}` : ''}`);
+  },
+  createUser: (data) => fetchWithAuth('/admin/users', { method: 'POST', body: JSON.stringify(data) }),
+  updateUser: (id, data) => fetchWithAuth(`/admin/users/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  deleteUser: (id) => fetchWithAuth(`/admin/users/${id}`, { method: 'DELETE' }),
+
+  // Công ty / Nhà tuyển dụng
+  getCompanies: (params) => {
+    const q = new URLSearchParams(Object.fromEntries(Object.entries(params || {}).filter(([,v]) => v != null && v !== ''))).toString();
+    return fetchWithAuth(`/admin/companies${q ? `?${q}` : ''}`);
+  },
+  updateCompany: (id, data) => fetchWithAuth(`/admin/companies/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  deleteCompany: (id) => fetchWithAuth(`/admin/companies/${id}`, { method: 'DELETE' }),
+
+  // Đơn ứng tuyển
+  getApplications: (params) => {
+    const q = new URLSearchParams(Object.fromEntries(Object.entries(params || {}).filter(([,v]) => v != null && v !== ''))).toString();
+    return fetchWithAuth(`/admin/applications${q ? `?${q}` : ''}`);
+  },
+  updateApplicationStatus: (id, status) => fetchWithAuth(`/admin/applications/${id}`, { method: 'PUT', body: JSON.stringify({ status }) }),
+  deleteApplication: (id) => fetchWithAuth(`/admin/applications/${id}`, { method: 'DELETE' }),
+
+  // Tin tuyển dụng
+  getJobs: (params) => {
+    const q = new URLSearchParams(Object.fromEntries(Object.entries(params || {}).filter(([,v]) => v != null && v !== ''))).toString();
+    return fetchWithAuth(`/admin/jobs${q ? `?${q}` : ''}`);
+  },
+  updateJob: (id, data) => fetchWithAuth(`/admin/jobs/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  deleteJob: (id) => fetchWithAuth(`/admin/jobs/${id}`, { method: 'DELETE' }),
+};
+
+
 export const notificationsApi = {
-  getAll: () => request('/notifications'),
-  markRead: (id) => request(`/notifications/${id}/read`, { method: 'PATCH' }),
-  markAllRead: () => request('/notifications/read-all', { method: 'PATCH' }),
-  delete: (id) => request(`/notifications/${id}`, { method: 'DELETE' }),
+  getAll: () => fetchWithAuth('/notifications'),
+  markAsRead: (id) => fetchWithAuth(`/notifications/${id}/read`, { method: 'PUT' }),
+  markAllAsRead: () => fetchWithAuth('/notifications/read-all', { method: 'PUT' })
 };
 
-// Export default
-const api = {
-  auth: authApi,
-  jobs: jobsApi,
-  applications: applicationsApi,
-  candidates: candidatesApi,
-  resumes: resumesApi,
-  notifications: notificationsApi,
-};
+export const resumesApi = {
+  getAll: () => fetchWithAuth('/resumes'),
+  create: (title) => fetchWithAuth('/resumes', { method: 'POST', body: JSON.stringify({ title }) }),
+  upload: (data) => fetchWithAuth('/resumes', { method: 'POST', body: data }),
+  delete: (id) => fetchWithAuth(`/resumes/${id}`, { method: 'DELETE' }),
+  setPrimary: (id) => fetchWithAuth(`/resumes/${id}/primary`, { method: 'PUT' }),
 
-export default api;
+  // Experiences
+  getExperiences: (resumeId) => fetchWithAuth(`/resumes/${resumeId}/experiences`),
+  addExperience: (resumeId, data) => fetchWithAuth(`/resumes/${resumeId}/experiences`, { method: 'POST', body: JSON.stringify(data) }),
+  updateExperience: (resumeId, expId, data) => fetchWithAuth(`/resumes/${resumeId}/experiences/${expId}`, { method: 'PUT', body: JSON.stringify(data) }),
+  deleteExperience: (resumeId, expId) => fetchWithAuth(`/resumes/${resumeId}/experiences/${expId}`, { method: 'DELETE' }),
+
+  // Educations
+  getEducations: (resumeId) => fetchWithAuth(`/resumes/${resumeId}/educations`),
+  addEducation: (resumeId, data) => fetchWithAuth(`/resumes/${resumeId}/educations`, { method: 'POST', body: JSON.stringify(data) }),
+  updateEducation: (resumeId, eduId, data) => fetchWithAuth(`/resumes/${resumeId}/educations/${eduId}`, { method: 'PUT', body: JSON.stringify(data) }),
+  deleteEducation: (resumeId, eduId) => fetchWithAuth(`/resumes/${resumeId}/educations/${eduId}`, { method: 'DELETE' }),
+
+  // Skills
+  addSkill: (name, level) => fetchWithAuth('/resumes/skills', { method: 'POST', body: JSON.stringify({ name, level }) }),
+  deleteSkill: (skillId) => fetchWithAuth(`/resumes/skills/${skillId}`, { method: 'DELETE' })
+};

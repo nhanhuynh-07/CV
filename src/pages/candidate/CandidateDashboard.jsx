@@ -136,8 +136,11 @@ export default function CandidateDashboard() {
               <p style={{ color: 'var(--color-gray-400)', fontSize: 'var(--font-size-sm)' }}>Chưa có việc làm nào</p>
             ) : topJobs.map(job => (
               <div key={job.id} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-3)', padding: 'var(--spacing-3)', background: 'var(--color-gray-50)', borderRadius: 'var(--radius-lg)' }}>
-                <div className="company-logo" style={{ background: getCompanyColor(job.company_name), width: 36, height: 36, borderRadius: 'var(--radius-md)', fontSize: '0.7rem' }}>
-                  {job.company_name?.charAt(0)}
+                <div className="company-logo" style={{ background: job.logo_url ? 'transparent' : getCompanyColor(job.company_name), width: 36, height: 36, borderRadius: 'var(--radius-md)', fontSize: '0.7rem', overflow: 'hidden' }}>
+                  {job.logo_url
+                    ? <img src={`http://localhost:5000${job.logo_url}`} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    : job.company_name?.charAt(0)
+                  }
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: 'var(--font-size-sm)', fontWeight: 600, color: 'var(--color-gray-900)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -190,8 +193,11 @@ export default function CandidateDashboard() {
                       </td>
                       <td>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-2)' }}>
-                          <div style={{ width: 24, height: 24, borderRadius: 'var(--radius-sm)', background: getCompanyColor(app.company_name), display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: 10, fontWeight: 700 }}>
-                            {app.company_name?.charAt(0)}
+                          <div style={{ width: 24, height: 24, borderRadius: 'var(--radius-sm)', background: app.logo_url ? 'transparent' : getCompanyColor(app.company_name), display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: 10, fontWeight: 700, overflow: 'hidden' }}>
+                            {app.logo_url
+                              ? <img src={`http://localhost:5000${app.logo_url}`} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                              : app.company_name?.charAt(0)
+                            }
                           </div>
                           <span style={{ fontSize: 'var(--font-size-sm)' }}>{app.company_name}</span>
                         </div>

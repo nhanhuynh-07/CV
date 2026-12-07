@@ -1,6 +1,8 @@
-import { useState, useEffect } from 'react';
-import { Building2, Globe, MapPin, Users, Mail, Phone, Save, Loader2, Upload } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Building2, Globe, MapPin, Users, Mail, Phone, Save, Loader2, Upload, Camera } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+
+const API_BASE = 'http://localhost:5000';
 
 export default function CompanyProfile() {
     const { addToast } = useApp();
@@ -19,13 +21,16 @@ export default function CompanyProfile() {
         logo_url: ''
     });
 
+    const [uploadingLogo, setUploadingLogo] = useState(false);
+    const logoInputRef = useRef(null);
+
     // Tải dữ liệu hồ sơ công ty từ Backend
     useEffect(() => {
         const fetchCompany = async () => {
             try {
                 setLoading(true);
                 const token = localStorage.getItem('token');
-                const res = await fetch('http://localhost:5000/api/candidates/company/me', {
+                const res = await fetch(`${API_BASE}/api/employers/company`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -52,6 +57,30 @@ export default function CompanyProfile() {
         fetchCompany();
     }, []);
 
+    const handleLogoUpload = async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        setUploadingLogo(true);
+        try {
+            const token = localStorage.getItem('token');
+            const fd = new FormData();
+            fd.append('logo', file);
+            const res = await fetch(`${API_BASE}/api/jobs/upload-logo`, {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${token}` },
+                body: fd
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'Lỗi upload logo');
+            setForm(prev => ({ ...prev, logo_url: data.logo_url }));
+            addToast('Upload logo thành công!', 'success');
+        } catch (err) {
+            addToast('Lỗi upload logo: ' + err.message, 'error');
+        } finally {
+            setUploadingLogo(false);
+        }
+    };
+
     const handleChange = (e) => {
         const { name, value } = e.target;
         setForm(prev => ({ ...prev, [name]: value }));
@@ -62,7 +91,7 @@ export default function CompanyProfile() {
         setSaving(true);
         try {
             const token = localStorage.getItem('token');
-            const res = await fetch('http://localhost:5000/api/candidates/company/me', {
+            const res = await fetch(`${API_BASE}/api/employers/company`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
@@ -94,12 +123,42 @@ export default function CompanyProfile() {
         <div style={{ maxWidth: 860, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '20px' }}>
             {/* Header hồ sơ */}
             <div className="card" style={{ display: 'flex', alignItems: 'center', gap: '20px', padding: '24px' }}>
-                <div style={{
-                    width: 72, height: 72, borderRadius: '12px', background: '#eff6ff',
-                    color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: '28px', fontWeight: 700, border: '2px solid #bfdbfe'
-                }}>
-                    {form.company_name ? form.company_name.charAt(0).toUpperCase() : <Building2 size={36} />}
+                {/* Logo công ty — click để thay */}
+                <div style={{ position: 'relative', flexShrink: 0 }}>
+                    <div style={{
+                        width: 80, height: 80, borderRadius: '14px', background: '#eff6ff',
+                        color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        fontSize: '28px', fontWeight: 700, border: '2px solid #bfdbfe',
+                        overflow: 'hidden'
+                    }}>
+                        {form.logo_url
+                            ? <img src={`${API_BASE}${form.logo_url}`} alt="Logo" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                            : (form.company_name ? form.company_name.charAt(0).toUpperCase() : <Building2 size={36} />)
+                        }
+                    </div>
+                    {/* Nút upload logo nhỏ */}
+                    <button
+                        type="button"
+                        title="Thay logo"
+                        onClick={() => logoInputRef.current?.click()}
+                        disabled={uploadingLogo}
+                        style={{
+                            position: 'absolute', bottom: -6, right: -6,
+                            width: 28, height: 28, borderRadius: '50%',
+                            background: '#6366f1', border: '2px solid #fff',
+                            display: 'flex', alignItems: 'center', justifyContent: 'center',
+                            cursor: 'pointer', color: '#fff'
+                        }}
+                    >
+                        {uploadingLogo ? <Loader2 size={13} className="animate-spin" /> : <Camera size={13} />}
+                    </button>
+                    <input
+                        ref={logoInputRef}
+                        type="file"
+                        accept="image/*"
+                        style={{ display: 'none' }}
+                        onChange={handleLogoUpload}
+                    />
                 </div>
                 <div>
                     <h2 style={{ margin: '0 0 6px 0' }}>{form.company_name || 'Tên công ty của bạn'}</h2>

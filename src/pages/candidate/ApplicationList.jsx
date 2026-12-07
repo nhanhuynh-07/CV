@@ -118,8 +118,11 @@ export default function ApplicationList() {
                   onClick={() => setSelected(app)}
                 >
                   <div style={{ display: 'flex', gap: 'var(--spacing-3)', alignItems: 'flex-start' }}>
-                    <div className="company-logo" style={{ background: getCompanyColor(app.company_name), width: 36, height: 36, borderRadius: 'var(--radius-md)', fontSize: '0.7rem' }}>
-                      {app.company_name?.charAt(0)}
+                    <div className="company-logo" style={{ background: app.logo_url ? 'transparent' : getCompanyColor(app.company_name), width: 36, height: 36, borderRadius: 'var(--radius-md)', fontSize: '0.7rem', overflow: 'hidden' }}>
+                      {app.logo_url
+                        ? <img src={`http://localhost:5000${app.logo_url}`} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                        : app.company_name?.charAt(0)
+                      }
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontWeight: 600, fontSize: 'var(--font-size-sm)', color: 'var(--color-gray-900)', marginBottom: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -142,8 +145,11 @@ export default function ApplicationList() {
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 'var(--spacing-5)' }}>
           <div className="card">
             <div style={{ display: 'flex', gap: 'var(--spacing-4)', alignItems: 'flex-start', marginBottom: 'var(--spacing-5)' }}>
-              <div className="company-logo" style={{ background: getCompanyColor(selected.company_name), width: 52, height: 52, borderRadius: 'var(--radius-xl)', fontSize: '1.2rem' }}>
-                {selected.company_name?.charAt(0)}
+              <div className="company-logo" style={{ background: selected.logo_url ? 'transparent' : getCompanyColor(selected.company_name), width: 52, height: 52, borderRadius: 'var(--radius-xl)', fontSize: '1.2rem', overflow: 'hidden' }}>
+                {selected.logo_url
+                  ? <img src={`http://localhost:5000${selected.logo_url}`} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  : selected.company_name?.charAt(0)
+                }
               </div>
               <div style={{ flex: 1 }}>
                 <h3 style={{ marginBottom: 4 }}>{selected.job_title}</h3>

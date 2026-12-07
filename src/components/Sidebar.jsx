@@ -2,7 +2,8 @@ import { Link, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, Search, FileText, Briefcase, Bell, Bookmark,
   Settings, LogOut, Users, Building2, ShieldCheck, BarChart3,
-  PlusCircle, ClipboardList, Star, PanelLeftClose, PanelLeftOpen
+  PlusCircle, ClipboardList, Star, PanelLeftClose, PanelLeftOpen,
+  Zap
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { getInitials, getAvatarColor } from '../utils/helpers';
@@ -66,7 +67,6 @@ export default function Sidebar() {
       path: '/employer/applications',
       badge: totalApplicationsCount > 0 ? totalApplicationsCount : null
     },
-    { label: 'Tìm ứng viên', icon: Search, path: '/employer/candidates' },
     { section: 'Công ty' },
     { label: 'Hồ sơ công ty', icon: Building2, path: '/employer/company' },
     {
@@ -83,8 +83,9 @@ export default function Sidebar() {
     { section: 'Quản trị hệ thống' },
     { label: 'Tổng quan Admin', icon: LayoutDashboard, path: '/admin' },
     { label: 'Quản lý người dùng', icon: Users, path: '/admin/users' },
-    { label: 'Quản lý công ty', icon: Building2, path: '/admin/companies' },
+    { label: 'Nhà tuyển dụng', icon: Building2, path: '/admin/companies' },
     { label: 'Tin tuyển dụng', icon: Briefcase, path: '/admin/jobs' },
+    { label: 'Đơn ứng tuyển', icon: ClipboardList, path: '/admin/applications' },
     { label: 'Báo cáo thống kê', icon: BarChart3, path: '/admin/reports' },
     { section: 'Hệ thống' },
     { label: 'Cài đặt hệ thống', icon: Settings, path: '/admin/settings' },
@@ -106,7 +107,9 @@ export default function Sidebar() {
     <aside className={`sidebar ${collapsed ? 'sidebar-collapsed' : ''}`}>
       {/* Logo + Toggle Button */}
       <div className="sidebar-logo">
-        <div className="sidebar-logo-icon">JP</div>
+        <div className="sidebar-logo-icon">
+          <Zap size={18} />
+        </div>
         {!collapsed && (
           <div className="sidebar-logo-text">CTY <span>CAMBODIA</span></div>
         )}
@@ -115,7 +118,7 @@ export default function Sidebar() {
           onClick={toggleSidebar}
           title={collapsed ? 'Mở rộng menu' : 'Thu gọn menu'}
         >
-          {collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
+          {collapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
         </button>
       </div>
 
@@ -136,7 +139,7 @@ export default function Sidebar() {
               className={`sidebar-link ${isActive ? 'active' : ''} ${collapsed ? 'sidebar-link-collapsed' : ''}`}
               title={collapsed ? item.label : ''}
             >
-              <Icon className="sidebar-link-icon" size={18} />
+              <Icon className="sidebar-link-icon" size={17} />
               {!collapsed && (
                 <>
                   <span style={{ flex: 1 }}>{item.label}</span>
@@ -158,7 +161,7 @@ export default function Sidebar() {
         <div className="sidebar-user">
           <div
             className="sidebar-avatar"
-            style={{ background: getAvatarColor(displayName) }}
+            style={{ background: `linear-gradient(135deg, ${getAvatarColor(displayName)}, #6366f1)` }}
           >
             {getInitials(displayName)}
           </div>
@@ -170,9 +173,11 @@ export default function Sidebar() {
               </div>
               <LogOut
                 size={16}
-                style={{ color: 'var(--color-gray-400)', flexShrink: 0, cursor: 'pointer' }}
+                style={{ color: '#475569', flexShrink: 0, cursor: 'pointer', transition: 'color 0.15s' }}
                 title="Đăng xuất"
                 onClick={handleLogout}
+                onMouseEnter={e => e.currentTarget.style.color = '#ef4444'}
+                onMouseLeave={e => e.currentTarget.style.color = '#475569'}
               />
             </>
           )}

@@ -1,18 +1,18 @@
 import { useState, useEffect } from 'react';
-import { Plus, Eye, Edit, Trash2, MapPin, DollarSign, Users, Clock, Loader2 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Plus, Eye, Edit, Trash2, MapPin, DollarSign, Users, Clock, Loader2, Tag } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 import { statusConfig, formatSalary, employmentTypeLabel, experienceLevelLabel } from '../../utils/helpers';
 import { useApp } from '../../context/AppContext';
 
 export default function EmployerJobs() {
   const { addToast } = useApp();
+  const navigate = useNavigate(); // Đã thêm hook điều hướng
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('all');
 
   const token = localStorage.getItem('token');
 
-  // 1. Tải danh sách tin tuyển dụng từ PostgreSQL backend
   const fetchJobs = async () => {
     try {
       setLoading(true);
@@ -24,7 +24,6 @@ export default function EmployerJobs() {
       });
       const data = await res.json();
 
-      // Hỗ trợ cả trường hợp API trả về mảng trực tiếp hoặc bọc trong object data
       if (Array.isArray(data)) {
         setJobs(data);
       } else if (Array.isArray(data.jobs)) {
@@ -46,7 +45,6 @@ export default function EmployerJobs() {
     fetchJobs();
   }, []);
 
-  // 2. Gửi yêu cầu xóa tin đến database PostgreSQL
   const handleDelete = async (jobId) => {
     if (!window.confirm('Bạn có chắc chắn muốn xóa tin tuyển dụng này?')) return;
 
@@ -64,7 +62,6 @@ export default function EmployerJobs() {
         throw new Error(errorData.message || 'Lỗi khi xóa tin tuyển dụng từ máy chủ');
       }
 
-      // Xóa thành công trên DB -> lọc bỏ khỏi state UI
       setJobs(prev => prev.filter(j => j.id !== jobId));
       addToast('Đã xóa tin tuyển dụng thành công', 'success');
     } catch (err) {
@@ -87,11 +84,10 @@ export default function EmployerJobs() {
         </Link>
       </div>
 
-      {/* Filter tabs */}
       <div style={{ display: 'flex', gap: 'var(--spacing-2)', marginBottom: 'var(--spacing-5)', flexWrap: 'wrap' }}>
         {[
           { key: 'all', label: 'Tất cả' },
-          { key: 'published', label: 'Đang đăng' },
+          { key: 'active', label: 'Đang đăng' },
           { key: 'draft', label: 'Nháp' },
           { key: 'closed', label: 'Đã đóng' },
         ].map(f => (
@@ -118,13 +114,19 @@ export default function EmployerJobs() {
               <div key={job.id} className="card">
                 <div style={{ display: 'flex', gap: 'var(--spacing-4)', alignItems: 'flex-start' }}>
                   <div style={{ flex: 1 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-3)', marginBottom: 'var(--spacing-2)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-3)', marginBottom: 'var(--spacing-2)', flexWrap: 'wrap' }}>
                       <h4 style={{ margin: 0 }}>{job.title}</h4>
                       <span className={`badge badge-${cfg.color}`} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                         <span className={`status-dot ${cfg.dot}`} />
                         {cfg.label}
                       </span>
+                      {job.industry && (
+                        <span className="badge badge-blue" style={{ fontSize: 11 }}>
+                          🎯 {job.industry}
+                        </span>
+                      )}
                     </div>
+
                     <div style={{ display: 'flex', gap: 'var(--spacing-4)', flexWrap: 'wrap', marginBottom: 'var(--spacing-3)' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-1)', fontSize: 'var(--font-size-sm)', color: 'var(--color-gray-500)' }}>
                         <MapPin size={13} /> {job.location || 'Chưa cập nhật'}
@@ -136,17 +138,22 @@ export default function EmployerJobs() {
                         <Clock size={13} /> HSD: {job.expires_at ? new Date(job.expires_at).toLocaleDateString('vi-VN') : 'Không thời hạn'}
                       </div>
                     </div>
-                    <div style={{ display: 'flex', gap: 'var(--spacing-2)', flexWrap: 'wrap' }}>
+
+                    <div style={{ display: 'flex', gap: 'var(--spacing-2)', flexWrap: 'wrap', alignItems: 'center' }}>
                       {job.employment_type && (
                         <span className="badge badge-gray">{employmentTypeLabel[job.employment_type] || job.employment_type}</span>
                       )}
                       {job.experience_level && (
                         <span className="badge badge-gray">{experienceLevelLabel[job.experience_level] || job.experience_level}</span>
                       )}
+                      {job.skills_tags?.map((tag, idx) => (
+                        <span key={idx} className="badge badge-blue" style={{ fontSize: 11, background: '#eff6ff', color: '#2563eb' }}>
+                          #{tag}
+                        </span>
+                      ))}
                     </div>
                   </div>
 
-                  {/* Stats */}
                   <div style={{ display: 'flex', gap: 'var(--spacing-6)', flexShrink: 0 }}>
                     <div style={{ textAlign: 'center' }}>
                       <div style={{ fontSize: 'var(--font-size-xl)', fontWeight: 700, color: 'var(--color-gray-900)' }}>
@@ -162,12 +169,19 @@ export default function EmployerJobs() {
                     </div>
                   </div>
 
-                  {/* Actions */}
                   <div style={{ display: 'flex', gap: 'var(--spacing-2)', flexShrink: 0 }}>
-                    <button className="btn btn-outline btn-sm btn-icon" title="Xem" onClick={() => addToast('Đang xem tin...', 'info')}>
+                    <button
+                      className="btn btn-outline btn-sm btn-icon"
+                      title="Xem"
+                      onClick={() => navigate(`/jobs/${job.id}`)}
+                    >
                       <Eye size={14} />
                     </button>
-                    <button className="btn btn-outline btn-sm btn-icon" title="Sửa" onClick={() => addToast('Mở trình chỉnh sửa...', 'info')}>
+                    <button
+                      className="btn btn-outline btn-sm btn-icon"
+                      title="Sửa"
+                      onClick={() => navigate(`/employer/jobs/edit/${job.id}`)}
+                    >
                       <Edit size={14} />
                     </button>
                     <button
