@@ -163,7 +163,6 @@ export default function EmployerApplications() {
                   <div style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-gray-500)', marginBottom: 4 }}>
                     {selected.candidate_email || selected.email} {selected.candidate_phone || selected.phone ? `· ${selected.candidate_phone || selected.phone}` : ''}
                   </div>
-                  {/* Khối thông tin liên hệ nổi bật */}
                   <div style={{
                     display: 'flex', gap: 'var(--spacing-3)', flexWrap: 'wrap',
                     marginBottom: 8, marginTop: 4

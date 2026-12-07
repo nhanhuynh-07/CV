@@ -10,7 +10,6 @@ import { useFetch, LoadingSpinner, ErrorState, EmptyState } from '../../utils/us
 
 const SKILL_LEVELS = ['beginner', 'intermediate', 'advanced', 'expert'];
 
-// Form chọn Ngành nghề & Tags phân loại CV
 function CategorySkillSection({ resumeId, initialIndustry = '', initialTags = [], onSave }) {
   const [industry, setIndustry] = useState(initialIndustry);
   const [tags, setTags] = useState(initialTags);
@@ -153,7 +152,6 @@ function CategorySkillSection({ resumeId, initialIndustry = '', initialTags = []
   );
 }
 
-// Form thêm/sửa kinh nghiệm
 function ExperienceForm({ resumeId, existing, onSave, onClose }) {
   const [form, setForm] = useState(existing || {
     company_name: '', position: '', location: '', start_date: '', end_date: '', is_current: false, description: '',
@@ -226,7 +224,6 @@ function ExperienceForm({ resumeId, existing, onSave, onClose }) {
   );
 }
 
-// Form thêm/sửa học vấn
 function EducationForm({ resumeId, existing, onSave, onClose }) {
   const [form, setForm] = useState(existing || {
     school_name: '', degree: '', field_of_study: '', start_date: '', end_date: '', is_current: false, gpa: '', description: '',
@@ -382,7 +379,6 @@ export default function ResumeManager() {
 
   return (
     <div style={{ display: 'flex', gap: 'var(--spacing-6)' }}>
-      {/* LEFT: Resume List */}
       <div style={{ width: 280, flexShrink: 0 }}>
         <div style={{ marginBottom: 'var(--spacing-4)', display: 'flex', gap: 'var(--spacing-2)' }}>
           <button className="btn btn-primary" style={{ flex: 1 }} onClick={() => setCreatingResume(true)}>
@@ -441,7 +437,6 @@ export default function ResumeManager() {
         )}
       </div>
 
-      {/* RIGHT: Resume Detail */}
       {activeResume ? (
         <div style={{ flex: 1 }}>
           <div className="card" style={{ marginBottom: 'var(--spacing-5)' }}>
@@ -459,23 +454,19 @@ export default function ResumeManager() {
             </div>
           </div>
 
-          {/* Tabs */}
           <div className="tabs" style={{ marginBottom: 'var(--spacing-5)' }}>
             {[['overview', 'Tổng quan'], ['skills', 'Kỹ năng']].map(([tab, label]) => (
               <button key={tab} className={`tab ${activeTab === tab ? 'active' : ''}`} onClick={() => setActiveTab(tab)}>{label}</button>
             ))}
           </div>
 
-          {/* Overview Tab */}
           {activeTab === 'overview' && (
             <div className="animate-fade">
-              {/* KHỐI 1: Ngành nghề & Tags phân loại */}
               <CategorySkillSection
                 resumeId={activeResume.id}
                 onSave={refetchResumes}
               />
 
-              {/* KHỐI 2: Kinh nghiệm làm việc */}
               <div className="card" style={{ marginBottom: 'var(--spacing-5)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--spacing-4)' }}>
                   <h4>💼 Kinh nghiệm làm việc</h4>
@@ -516,7 +507,6 @@ export default function ResumeManager() {
                 ))}
               </div>
 
-              {/* KHỐI 3: Học vấn */}
               <div className="card">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--spacing-4)' }}>
                   <h4>🎓 Học vấn</h4>
@@ -555,12 +545,10 @@ export default function ResumeManager() {
             </div>
           )}
 
-          {/* Skills Tab */}
           {activeTab === 'skills' && (
             <div className="card animate-fade">
               <h4 style={{ marginBottom: 'var(--spacing-4)' }}>Kỹ năng</h4>
 
-              {/* Thêm kỹ năng */}
               <div style={{ display: 'flex', gap: 'var(--spacing-2)', marginBottom: 'var(--spacing-5)' }}>
                 <input type="text" placeholder="Tên kỹ năng (React, Python...)" value={newSkillName} onChange={e => setNewSkillName(e.target.value)} style={{ flex: 1 }} onKeyDown={e => e.key === 'Enter' && handleAddSkill()} />
                 <select value={newSkillLevel} onChange={e => setNewSkillLevel(e.target.value)} style={{ width: 150 }}>

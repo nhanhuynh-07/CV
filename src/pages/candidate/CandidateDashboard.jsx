@@ -53,7 +53,6 @@ export default function CandidateDashboard() {
 
   return (
     <div className="animate-fade">
-      {/* Welcome Banner */}
       <div className="card" style={{ marginBottom: 'var(--spacing-8)', background: 'linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%)', border: '1px solid var(--color-primary-subtle)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
           <div>
@@ -70,7 +69,6 @@ export default function CandidateDashboard() {
         </div>
       </div>
 
-      {/* Stats Grid */}
       <div className="stats-grid">
         {stats.map((stat, i) => {
           const Icon = stat.icon;
@@ -87,7 +85,6 @@ export default function CandidateDashboard() {
       </div>
 
       <div className="grid-2" style={{ marginBottom: 'var(--spacing-8)' }}>
-        {/* CV chính */}
         <div className="card">
           <div className="section-header" style={{ marginBottom: 'var(--spacing-4)' }}>
             <div>
@@ -122,7 +119,6 @@ export default function CandidateDashboard() {
           )}
         </div>
 
-        {/* Việc làm mới nhất */}
         <div className="card">
           <div className="section-header" style={{ marginBottom: 'var(--spacing-4)' }}>
             <div>
@@ -157,7 +153,6 @@ export default function CandidateDashboard() {
         </div>
       </div>
 
-      {/* Đơn ứng tuyển gần đây */}
       <div className="card">
         <div className="section-header">
           <div>

@@ -1,7 +1,3 @@
-// ============================================================
-// HELPER UTILITIES
-// ============================================================
-
 export const formatSalary = (min, max, currency = 'USD', type = 'monthly') => {
   if (type === 'negotiable') return 'Thỏa thuận';
   const fmt = (n) => n >= 1000 ? `${n / 1000}K` : n;
@@ -55,7 +51,6 @@ export const getCompanyColor = (name = '') => {
 };
 
 export const statusConfig = {
-  // Application status
   submitted:  { label: 'Đã nộp',       color: 'blue',   dot: 'blue' },
   pending:    { label: 'Đang chờ',      color: 'blue',   dot: 'blue' },
   reviewing:  { label: 'Đang xem xét', color: 'orange', dot: 'orange' },
@@ -64,7 +59,6 @@ export const statusConfig = {
   offered:    { label: 'Nhận offer',   color: 'green',  dot: 'green' },
   rejected:   { label: 'Không đạt',    color: 'red',    dot: 'red' },
   withdrawn:  { label: 'Đã rút',       color: 'gray',   dot: 'gray' },
-  // Job status
   draft:      { label: 'Nháp',         color: 'gray',   dot: 'gray' },
   active:     { label: 'Đang đăng',    color: 'green',  dot: 'green' },
   published:  { label: 'Đang đăng',    color: 'green',  dot: 'green' },
@@ -73,7 +67,6 @@ export const statusConfig = {
   hidden:     { label: 'Ẩn',           color: 'gray',   dot: 'gray' },
   archived:   { label: 'Lưu trữ',      color: 'gray',   dot: 'gray' },
 };
-
 
 export const employmentTypeLabel = {
   full_time: 'Toàn thời gian',

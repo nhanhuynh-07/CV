@@ -58,7 +58,6 @@ export default function EditJob() {
 
                 if (!res.ok) throw new Error(data.error || 'Không tải được dữ liệu tin tuyển dụng');
 
-                // Format lại ngày tháng để hiển thị đúng trên thẻ input type="date"
                 let formattedDate = '';
                 if (data.expires_at) {
                     const dateObj = new Date(data.expires_at);
@@ -131,7 +130,7 @@ export default function EditJob() {
                 },
                 body: JSON.stringify({
                     ...formData,
-                    job_type: formData.employment_type, // Đảm bảo tương thích với DB
+                    job_type: formData.employment_type,
                     salary_min: formData.salary_min ? Number(formData.salary_min) : null,
                     salary_max: formData.salary_max ? Number(formData.salary_max) : null
                 })

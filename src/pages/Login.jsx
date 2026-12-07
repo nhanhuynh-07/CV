@@ -8,10 +8,9 @@ export default function Login() {
     const { addToast } = useApp();
 
     const [isRegister, setIsRegister] = useState(false);
-    const [role, setRole] = useState('candidate'); // 'candidate' hoặc 'employer'
+    const [role, setRole] = useState('candidate');
     const [loading, setLoading] = useState(false);
 
-    // Form State
     const [formData, setFormData] = useState({
         email: '',
         password: '',
@@ -29,7 +28,6 @@ export default function Login() {
 
         try {
             if (isRegister) {
-                // XỬ LÝ ĐĂNG KÝ
                 const res = await fetch('http://localhost:5000/api/auth/register', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -46,9 +44,8 @@ export default function Login() {
                 if (!res.ok) throw new Error(data.error || 'Đăng ký không thành công');
 
                 addToast('Đăng ký tài khoản thành công! Vui lòng đăng nhập.', 'success');
-                setIsRegister(false); // Chuyển về tab Đăng nhập
+                setIsRegister(false);
             } else {
-                // XỬ LÝ ĐĂNG NHẬP
                 const res = await fetch('http://localhost:5000/api/auth/login', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -61,13 +58,11 @@ export default function Login() {
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.error || 'Sai email hoặc mật khẩu');
 
-                // Lưu thông tin phiên đăng nhập
                 localStorage.setItem('token', data.token);
                 localStorage.setItem('user', JSON.stringify(data.user));
 
                 addToast(`Chào mừng ${data.user.full_name || 'bạn'} quay trở lại!`, 'success');
 
-                // 👉 ĐIỀU HƯỚNG THÔNG MINH THEO CẢ 3 VAI TRÒ:
                 if (data.user.role === 'admin') {
                     navigate('/admin');
                 } else if (data.user.role === 'employer') {
@@ -102,7 +97,6 @@ export default function Login() {
                 padding: '36px',
                 border: '1px solid #e2e8f0'
             }}>
-                {/* Header Tiêu đề */}
                 <div style={{ textAlign: 'center', marginBottom: '24px' }}>
                     <h2 style={{ fontSize: '24px', fontWeight: 700, color: '#0f172a', marginBottom: '8px' }}>
                         {isRegister ? 'Tạo Tài Khoản' : 'Đăng Nhập'}
@@ -114,7 +108,6 @@ export default function Login() {
                     </p>
                 </div>
 
-                {/* Nút chọn vai trò khi Đăng ký */}
                 {isRegister && (
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '20px' }}>
                         <button
@@ -166,7 +159,6 @@ export default function Login() {
                 )}
 
                 <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                    {/* Họ tên đầy đủ khi đăng ký */}
                     {isRegister && (
                         <div>
                             <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>
@@ -191,7 +183,6 @@ export default function Login() {
                         </div>
                     )}
 
-                    {/* Tên công ty khi đăng ký vai trò NTD */}
                     {isRegister && role === 'employer' && (
                         <div>
                             <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>
@@ -281,7 +272,6 @@ export default function Login() {
                     </button>
                 </form>
 
-                {/* Chuyển đổi qua lại giữa Đăng nhập và Đăng ký */}
                 <div style={{ textAlign: 'center', marginTop: '20px', fontSize: '13px', color: '#64748b' }}>
                     {isRegister ? (
                         <>

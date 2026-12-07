@@ -4,19 +4,15 @@ const { authenticate } = require('../middleware/auth');
 
 const router = express.Router();
 
-// =============================================
-// 1. CẬP NHẬT NGÀNH NGHỀ & TAGS (ĐẶT ĐẦU FILE ĐỂ KHÔNG ĐỤNG /:id)
-// PUT /api/resumes/categories-skills
-// =============================================
 router.put('/categories-skills', authenticate, async (req, res) => {
   try {
     const { industry, skills_tags } = req.body;
     const tagsArray = Array.isArray(skills_tags) ? skills_tags : [];
 
     const result = await pool.query(
-      `UPDATE candidates 
-       SET industry = $1, skills_tags = $2 
-       WHERE user_id = $3 
+      `UPDATE candidates
+       SET industry = $1, skills_tags = $2
+       WHERE user_id = $3
        RETURNING id, industry, skills_tags`,
       [industry || null, tagsArray, req.user.id]
     );
@@ -32,11 +28,6 @@ router.put('/categories-skills', authenticate, async (req, res) => {
   }
 });
 
-// ========================
-// 2. RESUMES (CV)
-// ========================
-
-// GET /api/resumes — Lấy tất cả CV của tôi
 router.get('/', authenticate, async (req, res) => {
   try {
     const candRes = await pool.query('SELECT id, industry, skills_tags FROM candidates WHERE user_id=$1', [req.user.id]);
@@ -66,13 +57,12 @@ router.get('/', authenticate, async (req, res) => {
   }
 });
 
-// GET /api/resumes/:id/detail — Chi tiết CV trực tuyến cho Nhà tuyển dụng xem
 router.get('/:id/detail', authenticate, async (req, res) => {
   try {
     const resumeId = req.params.id;
 
     const resumeRes = await pool.query(`
-      SELECT 
+      SELECT
         r.id, r.title, r.is_primary, r.created_at,
         c.id AS candidate_id, c.full_name, c.headline, c.phone, c.location,
         c.industry, c.skills_tags,
@@ -112,7 +102,6 @@ router.get('/:id/detail', authenticate, async (req, res) => {
   }
 });
 
-// POST /api/resumes — Tạo CV mới
 router.post('/', authenticate, async (req, res) => {
   try {
     const { title } = req.body;
@@ -132,7 +121,6 @@ router.post('/', authenticate, async (req, res) => {
   }
 });
 
-// PUT /api/resumes/:id — Cập nhật CV
 router.put('/:id', authenticate, async (req, res) => {
   try {
     const { title, is_primary } = req.body;
@@ -147,7 +135,6 @@ router.put('/:id', authenticate, async (req, res) => {
   }
 });
 
-// DELETE /api/resumes/:id
 router.delete('/:id', authenticate, async (req, res) => {
   try {
     await pool.query('DELETE FROM resumes WHERE id=$1', [req.params.id]);
@@ -157,7 +144,6 @@ router.delete('/:id', authenticate, async (req, res) => {
   }
 });
 
-// PATCH /api/resumes/:id/set-primary
 router.patch('/:id/set-primary', authenticate, async (req, res) => {
   try {
     const candRes = await pool.query('SELECT id FROM candidates WHERE user_id=$1', [req.user.id]);
@@ -172,9 +158,6 @@ router.patch('/:id/set-primary', authenticate, async (req, res) => {
   }
 });
 
-// ========================
-// WORK EXPERIENCE
-// ========================
 router.get('/:resumeId/experiences', authenticate, async (req, res) => {
   try {
     const result = await pool.query(
@@ -225,9 +208,6 @@ router.delete('/:resumeId/experiences/:id', authenticate, async (req, res) => {
   }
 });
 
-// ========================
-// EDUCATION
-// ========================
 router.get('/:resumeId/educations', authenticate, async (req, res) => {
   try {
     const result = await pool.query(
@@ -277,9 +257,6 @@ router.delete('/:resumeId/educations/:id', authenticate, async (req, res) => {
   }
 });
 
-// ========================
-// SKILLS (candidate)
-// ========================
 router.post('/skills/add', authenticate, async (req, res) => {
   try {
     const { skill_name, level } = req.body;

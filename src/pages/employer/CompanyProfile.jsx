@@ -24,7 +24,6 @@ export default function CompanyProfile() {
     const [uploadingLogo, setUploadingLogo] = useState(false);
     const logoInputRef = useRef(null);
 
-    // Tải dữ liệu hồ sơ công ty từ Backend
     useEffect(() => {
         const fetchCompany = async () => {
             try {
@@ -121,9 +120,7 @@ export default function CompanyProfile() {
 
     return (
         <div style={{ maxWidth: 860, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            {/* Header hồ sơ */}
             <div className="card" style={{ display: 'flex', alignItems: 'center', gap: '20px', padding: '24px' }}>
-                {/* Logo công ty — click để thay */}
                 <div style={{ position: 'relative', flexShrink: 0 }}>
                     <div style={{
                         width: 80, height: 80, borderRadius: '14px', background: '#eff6ff',
@@ -136,7 +133,6 @@ export default function CompanyProfile() {
                             : (form.company_name ? form.company_name.charAt(0).toUpperCase() : <Building2 size={36} />)
                         }
                     </div>
-                    {/* Nút upload logo nhỏ */}
                     <button
                         type="button"
                         title="Thay logo"
@@ -178,7 +174,6 @@ export default function CompanyProfile() {
                 </div>
             </div>
 
-            {/* Form cập nhật chi tiết */}
             <div className="card" style={{ padding: '24px' }}>
                 <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
                     <h3 style={{ margin: '0 0 8px 0', fontSize: '18px' }}>Thông tin cơ bản</h3>

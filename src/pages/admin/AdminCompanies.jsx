@@ -19,7 +19,6 @@ export default function AdminCompanies() {
   const [verifiedFilter, setVerifiedFilter] = useState('');
   const [activeFilter, setActiveFilter] = useState('');
 
-  // Modal chỉnh sửa công ty
   const [editingCompany, setEditingCompany] = useState(null);
   const [editForm, setEditForm] = useState({
     company_name: '',
@@ -117,7 +116,6 @@ export default function AdminCompanies() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-      {/* Header */}
       <div className="card" style={{ padding: '20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
         <div>
           <h2 style={{ margin: 0, fontSize: '20px', color: '#0f172a' }}>Quản lý Nhà tuyển dụng & Doanh nghiệp</h2>
@@ -133,7 +131,6 @@ export default function AdminCompanies() {
         </button>
       </div>
 
-      {/* Filter Bar */}
       <div className="card" style={{ padding: '16px', display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
         <div style={{ position: 'relative', flex: 1, minWidth: 240 }}>
           <Search size={16} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />
@@ -157,7 +154,6 @@ export default function AdminCompanies() {
         </select>
       </div>
 
-      {/* Company Grid */}
       {loading ? (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '16px' }}>
           {Array(6).fill(0).map((_, i) => (
@@ -176,7 +172,6 @@ export default function AdminCompanies() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '16px' }}>
           {companies.map(company => (
             <div key={company.id} className="card" style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              {/* Logo & Name */}
               <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
                 <div style={{
                   width: 48, height: 48, borderRadius: 10, overflow: 'hidden', flexShrink: 0,
@@ -215,7 +210,6 @@ export default function AdminCompanies() {
                 </span>
               </div>
 
-              {/* Info */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', minHeight: 54 }}>
                 {company.industry && (
                   <div style={{ fontSize: '13px', color: '#475569', display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -234,7 +228,6 @@ export default function AdminCompanies() {
                 )}
               </div>
 
-              {/* Stats */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
                 <div
                   style={{ background: '#f8fafc', borderRadius: 8, padding: '8px 6px', textAlign: 'center', cursor: 'pointer' }}
@@ -258,7 +251,6 @@ export default function AdminCompanies() {
                 </div>
               </div>
 
-              {/* Actions */}
               <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', paddingTop: 6, borderTop: '1px solid #f1f5f9' }}>
                 <button
                   className={`btn btn-sm ${company.is_verified ? 'btn-outline' : 'btn-primary'}`}
@@ -313,7 +305,6 @@ export default function AdminCompanies() {
         </div>
       )}
 
-      {/* Pagination */}
       {pagination.totalPages > 1 && (
         <div style={{ display: 'flex', justifyContent: 'center', gap: '6px' }}>
           {Array.from({ length: pagination.totalPages }, (_, i) => i + 1).map(pg => (
@@ -329,7 +320,6 @@ export default function AdminCompanies() {
         </div>
       )}
 
-      {/* Modal Chỉnh sửa Nhà tuyển dụng */}
       {editingCompany && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', backdropFilter: 'blur(4px)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
           <div className="card" style={{ width: '100%', maxWidth: 520, padding: '24px', maxHeight: '90vh', overflowY: 'auto' }}>

@@ -26,7 +26,6 @@ export default function EmployerDashboard() {
     { label: 'Phỏng vấn', value: interview, icon: Clock, color: 'green', change: 'Đã mời phỏng vấn', up: null },
   ];
 
-  // Biểu đồ: ứng tuyển theo 14 ngày gần nhất
   const now = new Date();
   const barData = Array.from({ length: 14 }, (_, i) => {
     const day = new Date(now);
@@ -39,7 +38,6 @@ export default function EmployerDashboard() {
 
   return (
     <div className="animate-fade">
-      {/* Welcome */}
       <div className="card" style={{ marginBottom: 'var(--spacing-8)', background: 'linear-gradient(135deg, #eff6ff, #f5f3ff)', border: '1px solid var(--color-primary-subtle)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
@@ -54,7 +52,6 @@ export default function EmployerDashboard() {
         </div>
       </div>
 
-      {/* Stats */}
       <div className="stats-grid">
         {stats.map((stat, i) => {
           const Icon = stat.icon;
@@ -72,7 +69,6 @@ export default function EmployerDashboard() {
       </div>
 
       <div className="grid-2" style={{ marginBottom: 'var(--spacing-6)' }}>
-        {/* Tin tuyển dụng */}
         <div className="card">
           <div className="section-header" style={{ marginBottom: 'var(--spacing-4)' }}>
             <div className="section-title" style={{ fontSize: 'var(--font-size-base)' }}>Tin tuyển dụng</div>
@@ -102,7 +98,6 @@ export default function EmployerDashboard() {
           )}
         </div>
 
-        {/* Ứng viên mới */}
         <div className="card">
           <div className="section-header" style={{ marginBottom: 'var(--spacing-4)' }}>
             <div className="section-title" style={{ fontSize: 'var(--font-size-base)' }}>Ứng viên mới nhất</div>
@@ -135,7 +130,6 @@ export default function EmployerDashboard() {
         </div>
       </div>
 
-      {/* Biểu đồ thực tế */}
       <div className="card">
         <div className="section-header" style={{ marginBottom: 'var(--spacing-4)' }}>
           <div>

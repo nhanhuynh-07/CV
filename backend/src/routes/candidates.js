@@ -4,7 +4,6 @@ const { authenticate } = require('../middleware/auth');
 
 const router = express.Router();
 
-// GET /api/candidates/profile — Hồ sơ của tôi
 router.get('/profile', authenticate, async (req, res) => {
   try {
     const result = await pool.query(`
@@ -34,7 +33,6 @@ router.get('/profile', authenticate, async (req, res) => {
   }
 });
 
-// PUT /api/candidates/profile — Cập nhật hồ sơ
 router.put('/profile', authenticate, async (req, res) => {
   try {
     const { full_name, phone, date_of_birth, gender, location, headline, summary } = req.body;
@@ -53,7 +51,6 @@ router.put('/profile', authenticate, async (req, res) => {
   }
 });
 
-// GET /api/candidates/saved-jobs — Việc đã lưu
 router.get('/saved-jobs', authenticate, async (req, res) => {
   try {
     const candRes = await pool.query(
@@ -78,7 +75,6 @@ router.get('/saved-jobs', authenticate, async (req, res) => {
   }
 });
 
-// POST /api/candidates/saved-jobs/:jobId — Lưu / bỏ lưu việc làm
 router.post('/saved-jobs/:jobId', authenticate, async (req, res) => {
   try {
     const candRes = await pool.query(
@@ -105,16 +101,15 @@ router.post('/saved-jobs/:jobId', authenticate, async (req, res) => {
     res.status(500).json({ error: 'Lỗi.' });
   }
 });
-// PUT /api/candidates/categories-skills — Cập nhật ngành nghề và tags phân loại
 router.put('/categories-skills', authenticate, async (req, res) => {
   try {
     const { industry, skills_tags } = req.body;
     const userId = req.user.id;
 
     const result = await pool.query(
-      `UPDATE candidates 
-       SET industry = $1, skills_tags = $2 
-       WHERE user_id = $3 
+      `UPDATE candidates
+       SET industry = $1, skills_tags = $2
+       WHERE user_id = $3
        RETURNING id, industry, skills_tags`,
       [industry, skills_tags, userId]
     );

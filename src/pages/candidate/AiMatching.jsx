@@ -17,7 +17,6 @@ export default function AiMatching() {
   const [aiLoading, setAiLoading] = useState(false);
   const [targetJob, setTargetJob] = useState('');
 
-  // Chọn CV đầu tiên (primary) khi load
   useEffect(() => {
     if (resumes?.length > 0 && !selectedResumeId) {
       const primary = resumes.find(r => r.is_primary) || resumes[0];
@@ -25,7 +24,6 @@ export default function AiMatching() {
     }
   }, [resumes, selectedResumeId]);
 
-  // Load chi tiết CV khi chọn
   useEffect(() => {
     if (!selectedResumeId) return;
     const loadResume = async () => {
@@ -122,7 +120,6 @@ export default function AiMatching() {
 
   return (
     <div style={{ padding: '24px', maxWidth: '1000px', margin: '0 auto' }}>
-      {/* Header Banner */}
       <div style={{
         background: 'linear-gradient(135deg, #eff6ff, #f5f3ff, #faf5ff)',
         borderRadius: '16px', padding: '24px', marginBottom: '24px',
@@ -147,7 +144,6 @@ export default function AiMatching() {
         </div>
       </div>
 
-      {/* Chọn CV */}
       <div style={{
         background: 'white', padding: '20px', borderRadius: '16px',
         border: '1px solid #e2e8f0', marginBottom: '20px'
@@ -189,7 +185,6 @@ export default function AiMatching() {
         )}
       </div>
 
-      {/* Loading CV */}
       {loadingResume && (
         <div style={{ textAlign: 'center', padding: '20px', color: '#64748b' }}>
           <Loader2 size={20} style={{ animation: 'spin 1s linear infinite' }} />
@@ -197,7 +192,6 @@ export default function AiMatching() {
         </div>
       )}
 
-      {/* Tóm tắt CV + Nút phân tích */}
       {resumeData && !loadingResume && (
         <div style={{
           background: 'white', padding: '20px', borderRadius: '16px',
@@ -225,7 +219,6 @@ export default function AiMatching() {
             </div>
           </div>
 
-          {/* Lĩnh vực + Tags */}
           {(resumeData.resume?.industry || resumeData.resume?.skills_tags?.length > 0) && (
             <div style={{ marginBottom: '16px' }}>
               {resumeData.resume?.industry && (
@@ -246,7 +239,6 @@ export default function AiMatching() {
             </div>
           )}
 
-          {/* Mục tiêu nghề nghiệp */}
           <div style={{ marginBottom: '16px' }}>
             <label style={{ display: 'block', fontWeight: 600, fontSize: '13px', marginBottom: '6px', color: '#334155' }}>
               🎯 Vị trí bạn muốn ứng tuyển <span style={{ color: '#94a3b8', fontWeight: 400 }}>(không bắt buộc)</span>
@@ -285,14 +277,12 @@ export default function AiMatching() {
         </div>
       )}
 
-      {/* Kết quả AI Tư vấn CV */}
       {aiResult && (
         <div style={{
           background: 'white', borderRadius: '16px',
           border: '1px solid #e2e8f0', overflow: 'hidden',
           animation: 'fadeIn 0.3s ease'
         }}>
-          {/* Header kết quả */}
           <div style={{
             background: 'linear-gradient(135deg, #eff6ff, #f5f3ff)',
             padding: '20px 24px', borderBottom: '1px solid #e2e8f0',
@@ -326,9 +316,7 @@ export default function AiMatching() {
             </button>
           </div>
 
-          {/* Nội dung kết quả */}
           <div style={{ padding: '24px' }}>
-            {/* Điểm đánh giá tổng thể */}
             {aiResult.score != null && (
               <div style={{
                 display: 'flex', alignItems: 'center', gap: '20px',
@@ -362,7 +350,6 @@ export default function AiMatching() {
               </div>
             )}
 
-            {/* Điểm mạnh */}
             {aiResult.strengths && (
               <div style={{ marginBottom: '20px' }}>
                 <h4 style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '0 0 12px 0', fontSize: '15px', color: '#065f46' }}>
@@ -378,7 +365,6 @@ export default function AiMatching() {
               </div>
             )}
 
-            {/* Điểm cần cải thiện */}
             {aiResult.weaknesses && (
               <div style={{ marginBottom: '20px' }}>
                 <h4 style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '0 0 12px 0', fontSize: '15px', color: '#92400e' }}>
@@ -394,7 +380,6 @@ export default function AiMatching() {
               </div>
             )}
 
-            {/* Đề xuất cải thiện */}
             {aiResult.suggestions && (
               <div style={{ marginBottom: '20px' }}>
                 <h4 style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '0 0 12px 0', fontSize: '15px', color: '#1e40af' }}>
@@ -410,7 +395,6 @@ export default function AiMatching() {
               </div>
             )}
 
-            {/* Gợi ý vị trí phù hợp */}
             {aiResult.recommended_positions && (
               <div>
                 <h4 style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '0 0 12px 0', fontSize: '15px', color: '#6b21a8' }}>

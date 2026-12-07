@@ -1,4 +1,3 @@
-// Hook tái sử dụng để fetch dữ liệu từ API
 import { useState, useEffect, useCallback } from 'react';
 
 export function useFetch(apiFn, deps = []) {
@@ -24,7 +23,6 @@ export function useFetch(apiFn, deps = []) {
   return { data, loading, error, refetch: fetchData };
 }
 
-// Component loading spinner
 export function LoadingSpinner({ text = 'Đang tải...' }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '3rem', gap: '0.75rem', flexDirection: 'column' }}>
@@ -38,7 +36,6 @@ export function LoadingSpinner({ text = 'Đang tải...' }) {
   );
 }
 
-// Component hiển thị lỗi
 export function ErrorState({ message, onRetry }) {
   return (
     <div style={{ textAlign: 'center', padding: '3rem' }}>
@@ -51,7 +48,6 @@ export function ErrorState({ message, onRetry }) {
   );
 }
 
-// Component empty state
 export function EmptyState({ icon = '📭', title = 'Không có dữ liệu', subtitle, action }) {
   return (
     <div style={{ textAlign: 'center', padding: '3rem' }}>

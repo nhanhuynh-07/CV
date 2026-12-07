@@ -4,12 +4,11 @@ const { authenticate } = require('../middleware/auth');
 
 const router = express.Router();
 
-// 1. Lấy danh sách thông báo của tài khoản đang đăng nhập
 router.get('/', authenticate, async (req, res) => {
   try {
     const result = await pool.query(
-      `SELECT * FROM notifications 
-       WHERE user_id = $1 
+      `SELECT * FROM notifications
+       WHERE user_id = $1
        ORDER BY created_at DESC`,
       [req.user.id]
     );
@@ -20,13 +19,12 @@ router.get('/', authenticate, async (req, res) => {
   }
 });
 
-// 2. Đánh dấu 1 thông báo là đã đọc
 router.patch('/:id/read', authenticate, async (req, res) => {
   try {
     const result = await pool.query(
-      `UPDATE notifications 
-       SET is_read = TRUE 
-       WHERE id = $1 AND user_id = $2 
+      `UPDATE notifications
+       SET is_read = TRUE
+       WHERE id = $1 AND user_id = $2
        RETURNING *`,
       [req.params.id, req.user.id]
     );
@@ -42,12 +40,11 @@ router.patch('/:id/read', authenticate, async (req, res) => {
   }
 });
 
-// 3. Đánh dấu tất cả thông báo là đã đọc
 router.patch('/read-all', authenticate, async (req, res) => {
   try {
     await pool.query(
-      `UPDATE notifications 
-       SET is_read = TRUE 
+      `UPDATE notifications
+       SET is_read = TRUE
        WHERE user_id = $1`,
       [req.user.id]
     );

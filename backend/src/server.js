@@ -4,7 +4,6 @@ const cors = require('cors');
 const pool = require('./config/db');
 const path = require('path');
 
-// Import routes
 const authRoutes = require('./routes/auth');
 const jobRoutes = require('./routes/jobs');
 const applicationRoutes = require('./routes/applications');
@@ -17,9 +16,6 @@ const adminRoutes = require('./routes/admin');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// =============================================
-// MIDDLEWARE
-// =============================================
 app.use(cors({
   origin: process.env.FRONTEND_URL || 'http://localhost:5173',
   credentials: true,
@@ -28,9 +24,6 @@ app.use(cors({
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
-// =============================================
-// ROUTES
-// =============================================
 app.get('/', (req, res) => {
   res.json({
     message: '🚀 Job Portal API đang chạy!',
@@ -54,7 +47,6 @@ app.use('/api/employers',    employerRoutes);
 app.use('/api/admin',        adminRoutes);
 app.use('/api/ai', require('./routes/ai'));
 
-// Health check endpoint
 app.get('/health', async (req, res) => {
   try {
     await pool.query('SELECT 1');
@@ -64,20 +56,15 @@ app.get('/health', async (req, res) => {
   }
 });
 
-// 404 Handler
 app.use((req, res) => {
   res.status(404).json({ error: `Route ${req.method} ${req.path} không tồn tại.` });
 });
 
-// Global error handler
 app.use((err, req, res, next) => {
   console.error('Unhandled error:', err);
   res.status(500).json({ error: 'Lỗi server không xác định.' });
 });
 
-// =============================================
-// START SERVER
-// =============================================
 app.listen(PORT, async () => {
   console.log('\n=================================');
   console.log(`🚀 Job Portal API đang chạy`);
@@ -86,7 +73,6 @@ app.listen(PORT, async () => {
   console.log(`🔗 Frontend: ${process.env.FRONTEND_URL}`);
   console.log('=================================\n');
 
-  // Kiểm tra kết nối DB
   try {
     await pool.query('SELECT NOW()');
     console.log('✅ Database: Đã kết nối PostgreSQL\n');

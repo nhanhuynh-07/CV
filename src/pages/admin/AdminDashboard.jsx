@@ -69,7 +69,6 @@ export default function AdminDashboard() {
 
     return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-            {/* Banner */}
             <div className="card" style={{
                 padding: '28px',
                 background: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)',
@@ -106,7 +105,6 @@ export default function AdminDashboard() {
                 )}
             </div>
 
-            {/* Stats Cards */}
             {loading ? (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
                     {[1,2,3,4].map(i => (
@@ -145,7 +143,6 @@ export default function AdminDashboard() {
                 </div>
             )}
 
-            {/* Quick Links + Pending Alert */}
             <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '20px' }}>
                 <div className="card" style={{ padding: '20px' }}>
                     <h3 style={{ margin: '0 0 16px 0', fontSize: '16px', color: '#0f172a' }}>Trạng thái hệ thống</h3>
@@ -193,4 +190,3 @@ export default function AdminDashboard() {
         </div>
     );
 }
-

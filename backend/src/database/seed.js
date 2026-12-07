@@ -1,4 +1,3 @@
-// Script thêm dữ liệu mẫu phong phú
 const { Client } = require('pg');
 const bcrypt = require('bcryptjs');
 require('dotenv').config();
@@ -17,7 +16,6 @@ async function seed() {
 
   const hash = await bcrypt.hash('demo123456', 10);
 
-  // ====== USERS ======
   const users = [
     { email: 'candidate@demo.com', role: 'candidate' },
     { email: 'employer@demo.com',  role: 'employer' },
@@ -44,7 +42,6 @@ async function seed() {
     console.log(`✓ User: ${u.email}`);
   }
 
-  // ====== CANDIDATES ======
   const candidates = [
     { email: 'candidate@demo.com', name: 'Nguyễn Văn An', phone: '0901234567', location: 'Hà Nội', headline: 'Senior React Developer', summary: 'Lập trình viên Frontend 5 năm kinh nghiệm, chuyên React và TypeScript. Đam mê xây dựng sản phẩm đẹp và hiệu quả.' },
     { email: 'nguyen.thi.lan@gmail.com', name: 'Nguyễn Thị Lan', phone: '0912345678', location: 'TP. Hồ Chí Minh', headline: 'Full Stack Developer', summary: 'Phát triển web với Node.js và React, 3 năm kinh nghiệm tại các startup.' },
@@ -66,7 +63,6 @@ async function seed() {
     console.log(`✓ Candidate: ${c.name}`);
   }
 
-  // ====== EMPLOYERS ======
   const employers = [
     { email: 'employer@demo.com',       name: 'TechVision Corp',    industry: 'Công nghệ thông tin', size: '51-200',    location: 'TP. HCM',   desc: 'Công ty công nghệ hàng đầu chuyên phát triển phần mềm và giải pháp AI.' },
     { email: 'fpt.software@company.vn', name: 'FPT Software',       industry: 'Công nghệ thông tin', size: '5000+',     location: 'Hà Nội',    desc: 'Tập đoàn FPT - Công ty phần mềm lớn nhất Việt Nam, hoạt động tại 30+ quốc gia.' },
@@ -89,7 +85,6 @@ async function seed() {
     console.log(`✓ Employer: ${e.name}`);
   }
 
-  // ====== SKILLS ======
   const skillNames = [
     'JavaScript', 'TypeScript', 'Python', 'Java', 'C#', 'Go', 'Rust',
     'React', 'Vue.js', 'Angular', 'Next.js', 'Node.js', 'Express',
@@ -111,7 +106,6 @@ async function seed() {
   }
   console.log(`✓ Đã tạo ${skillNames.length} kỹ năng`);
 
-  // ====== JOBS ======
   const jobs = [
     {
       email: 'fpt.software@company.vn',
@@ -223,7 +217,6 @@ async function seed() {
     const jobId = res.rows[0].id;
     jobIds.push(jobId);
 
-    // Thêm skills cho job
     for (const skillName of (job.skills || [])) {
       if (skillIds[skillName]) {
         await client.query(
@@ -235,7 +228,6 @@ async function seed() {
     console.log(`✓ Job: ${job.title}`);
   }
 
-  // ====== RESUMES ======
   const resumeData = [
     { email: 'candidate@demo.com', title: 'CV React Developer 2026' },
     { email: 'nguyen.thi.lan@gmail.com', title: 'CV Full Stack Developer' },
@@ -253,7 +245,6 @@ async function seed() {
     console.log(`✓ Resume: ${r.title}`);
   }
 
-  // ====== WORK EXPERIENCES ======
   const exp1 = resumeIds['candidate@demo.com'];
   if (exp1) {
     await client.query(
@@ -269,7 +260,6 @@ async function seed() {
     console.log(`✓ Work experiences cho candidate@demo.com`);
   }
 
-  // ====== EDUCATIONS ======
   if (exp1) {
     await client.query(
       `INSERT INTO educations (resume_id, school_name, degree, field_of_study, start_date, end_date, gpa)
@@ -279,7 +269,6 @@ async function seed() {
     console.log(`✓ Education cho candidate@demo.com`);
   }
 
-  // ====== CANDIDATE SKILLS ======
   const candSkills = [
     { email: 'candidate@demo.com', skills: [['React','expert'],['JavaScript','expert'],['TypeScript','advanced'],['Node.js','intermediate'],['PostgreSQL','intermediate']] },
     { email: 'nguyen.thi.lan@gmail.com', skills: [['React','advanced'],['Node.js','advanced'],['MongoDB','intermediate'],['Python','beginner']] },
@@ -299,7 +288,6 @@ async function seed() {
     console.log(`✓ Skills cho ${cs.email}`);
   }
 
-  // ====== APPLICATIONS ======
   const appData = [
     { cEmail: 'candidate@demo.com', jobIdx: 0, status: 'reviewing', cover: 'Kính gửi FPT Software, tôi là Senior React Developer với 5 năm kinh nghiệm. Tôi rất muốn đóng góp cho team của bạn...' },
     { cEmail: 'candidate@demo.com', jobIdx: 4, status: 'interview', cover: 'Xin chào MoMo, ứng dụng của các bạn rất tuyệt vời. Tôi có kinh nghiệm React Native 3 năm...' },
@@ -316,12 +304,11 @@ async function seed() {
         `INSERT INTO applications (job_id, candidate_id, cover_letter, status)
          VALUES ($1,$2,$3,$4) ON CONFLICT DO NOTHING`,
         [jobId, candId, app.cover, app.status]
-      ).catch(() => {}); // ignore duplicate
+      ).catch(() => {});
       console.log(`✓ Application: ${app.cEmail} → job[${app.jobIdx}] (${app.status})`);
     }
   }
 
-  // ====== SAVED JOBS ======
   const cand1 = candidateIds['candidate@demo.com'];
   if (cand1 && jobIds[2]) {
     await client.query(`INSERT INTO saved_jobs (candidate_id, job_id) VALUES ($1,$2) ON CONFLICT DO NOTHING`, [cand1, jobIds[2]]);
@@ -329,7 +316,6 @@ async function seed() {
     console.log(`✓ Saved jobs cho candidate@demo.com`);
   }
 
-  // ====== NOTIFICATIONS ======
   const userId1 = userIds['candidate@demo.com'];
   if (userId1) {
     const notifs = [

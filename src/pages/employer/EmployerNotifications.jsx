@@ -8,7 +8,6 @@ export default function EmployerNotifications() {
     const [notifications, setNotifications] = useState([]);
     const [loading, setLoading] = useState(true);
 
-    // Gọi API lấy danh sách thông báo từ backend
     const loadNotifications = async () => {
         try {
             setLoading(true);
@@ -31,7 +30,6 @@ export default function EmployerNotifications() {
         loadNotifications();
     }, []);
 
-    // Đánh dấu tất cả thông báo là đã đọc
     const handleMarkAllRead = async () => {
         try {
             const token = localStorage.getItem('token');
@@ -47,7 +45,6 @@ export default function EmployerNotifications() {
         }
     };
 
-    // Đánh dấu 1 thông báo cụ thể là đã đọc khi click vào
     const handleMarkRead = async (id) => {
         try {
             const token = localStorage.getItem('token');
@@ -66,7 +63,6 @@ export default function EmployerNotifications() {
 
     return (
         <div style={{ maxWidth: 800, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            {/* Header thanh công cụ thông báo */}
             <div className="card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '18px 24px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                     <div style={{ padding: '10px', borderRadius: '10px', background: '#eff6ff', color: '#2563eb' }}>
@@ -91,7 +87,6 @@ export default function EmployerNotifications() {
                 )}
             </div>
 
-            {/* Danh sách thông báo */}
             <div className="card" style={{ padding: '8px' }}>
                 {loading ? (
                     <div style={{ padding: '40px', textAlign: 'center', color: '#64748b' }}>Đang tải thông báo...</div>

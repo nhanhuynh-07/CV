@@ -23,13 +23,11 @@ export default function Sidebar() {
   const savedUser = JSON.parse(localStorage.getItem('user') || '{}');
   const activeRole = savedUser.role || currentRole || 'candidate';
 
-  // 👉 1. Cập nhật tên hiển thị hỗ trợ đủ 3 vai trò
   const displayName = savedUser.full_name || savedUser.name || (
     activeRole === 'admin' ? 'Quản trị viên' : activeRole === 'employer' ? 'Nhà tuyển dụng' : 'Ứng viên'
   );
   const displayRoleTitle = activeRole === 'admin' ? 'Quản trị viên' : activeRole === 'employer' ? 'Nhà tuyển dụng' : 'Ứng viên';
 
-  // Menu cho Ứng viên (Candidate)
   const candidateNav = [
     { section: 'Tổng quan' },
     { label: 'Dashboard', icon: LayoutDashboard, path: '/dashboard' },
@@ -54,7 +52,6 @@ export default function Sidebar() {
     { label: 'Cài đặt', icon: Settings, path: '/settings' },
   ];
 
-  // Menu cho Nhà tuyển dụng (Employer)
   const employerNav = [
     { section: 'Tổng quan' },
     { label: 'Dashboard', icon: LayoutDashboard, path: '/employer' },
@@ -78,7 +75,6 @@ export default function Sidebar() {
     { label: 'Cài đặt', icon: Settings, path: '/employer/settings' },
   ];
 
-  // 👉 2. Menu dành riêng cho Quản trị viên (Admin)
   const adminNav = [
     { section: 'Quản trị hệ thống' },
     { label: 'Tổng quan Admin', icon: LayoutDashboard, path: '/admin' },
@@ -91,7 +87,6 @@ export default function Sidebar() {
     { label: 'Cài đặt hệ thống', icon: Settings, path: '/admin/settings' },
   ];
 
-  // 👉 3. Chọn menu chuẩn xác theo vai trò đang đăng nhập
   const navItems = activeRole === 'admin'
     ? adminNav
     : activeRole === 'employer'
@@ -105,7 +100,6 @@ export default function Sidebar() {
 
   return (
     <aside className={`sidebar ${collapsed ? 'sidebar-collapsed' : ''}`}>
-      {/* Logo + Toggle Button */}
       <div className="sidebar-logo">
         <div className="sidebar-logo-icon">
           <Zap size={18} />
@@ -122,7 +116,6 @@ export default function Sidebar() {
         </button>
       </div>
 
-      {/* Navigation */}
       <nav className="sidebar-nav">
         {navItems.map((item, idx) => {
           if (item.section) {
@@ -156,7 +149,6 @@ export default function Sidebar() {
         })}
       </nav>
 
-      {/* User Footer */}
       <div className="sidebar-footer">
         <div className="sidebar-user">
           <div

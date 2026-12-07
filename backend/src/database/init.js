@@ -1,15 +1,13 @@
-// Script tự động tạo database và bảng
 const { Client } = require('pg');
 const fs = require('fs');
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '../../.env') });
 
 async function initDatabase() {
-  // Kết nối postgres để tạo database trước
   const adminClient = new Client({
     host: process.env.DB_HOST || 'localhost',
     port: parseInt(process.env.DB_PORT) || 5432,
-    database: 'postgres', // Kết nối db mặc định
+    database: 'postgres',
     user: process.env.DB_USER || 'postgres',
     password: process.env.DB_PASSWORD,
   });
@@ -18,7 +16,6 @@ async function initDatabase() {
     await adminClient.connect();
     console.log('🔗 Đã kết nối PostgreSQL...');
 
-    // Tạo database nếu chưa có
     const dbName = process.env.DB_NAME || 'job_portal';
     const checkDb = await adminClient.query(
       `SELECT 1 FROM pg_database WHERE datname = $1`, [dbName]
@@ -33,7 +30,6 @@ async function initDatabase() {
 
     await adminClient.end();
 
-    // Kết nối vào database mới để chạy schema
     const dbClient = new Client({
       host: process.env.DB_HOST || 'localhost',
       port: parseInt(process.env.DB_PORT) || 5432,
@@ -44,7 +40,6 @@ async function initDatabase() {
 
     await dbClient.connect();
 
-    // Đọc và chạy file schema.sql
     const schemaSQL = fs.readFileSync(
       path.join(__dirname, 'schema.sql'), 'utf8'
     );

@@ -74,7 +74,6 @@ export default function AdminApplications() {
           setOnlineResume(data);
         }
       } catch {
-        // Bỏ qua nếu không tải được CV online
       } finally {
         setLoadingResume(false);
       }
@@ -109,7 +108,6 @@ export default function AdminApplications() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-      {/* Header */}
       <div className="card" style={{ padding: '20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
         <div>
           <h2 style={{ margin: 0, fontSize: '20px', color: '#0f172a' }}>Quản lý Tất cả Đơn ứng tuyển</h2>
@@ -130,7 +128,6 @@ export default function AdminApplications() {
         )}
       </div>
 
-      {/* Status Filter Pills */}
       <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
         <button
           className={`btn btn-sm ${statusFilter === 'all' ? 'btn-primary' : 'btn-outline'}`}
@@ -149,7 +146,6 @@ export default function AdminApplications() {
         ))}
       </div>
 
-      {/* Search */}
       <div className="card" style={{ padding: '16px', display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
         <div style={{ position: 'relative', flex: 1, minWidth: 240 }}>
           <Search size={16} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />
@@ -163,7 +159,6 @@ export default function AdminApplications() {
         </div>
       </div>
 
-      {/* Table */}
       <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -303,7 +298,6 @@ export default function AdminApplications() {
           </table>
         </div>
 
-        {/* Pagination */}
         {pagination.totalPages > 1 && (
           <div style={{ padding: '12px 16px', borderTop: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: '13px', color: '#64748b' }}>
@@ -325,7 +319,6 @@ export default function AdminApplications() {
         )}
       </div>
 
-      {/* Modal Chi tiết Đơn ứng tuyển */}
       {selectedApp && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', backdropFilter: 'blur(4px)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
           <div className="card" style={{ width: '100%', maxWidth: 680, padding: '24px', maxHeight: '90vh', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -341,7 +334,6 @@ export default function AdminApplications() {
               </button>
             </div>
 
-            {/* Thông tin ứng viên & công việc */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, background: '#f8fafc', padding: 14, borderRadius: 10 }}>
               <div>
                 <div style={{ fontSize: '12px', color: '#64748b', marginBottom: 4 }}>Ứng viên</div>
@@ -382,7 +374,6 @@ export default function AdminApplications() {
               </div>
             </div>
 
-            {/* Thư giới thiệu */}
             {selectedApp.cover_letter && (
               <div>
                 <div style={{ fontSize: '13px', fontWeight: 600, color: '#0f172a', marginBottom: 6 }}>Thư giới thiệu</div>
@@ -392,7 +383,6 @@ export default function AdminApplications() {
               </div>
             )}
 
-            {/* File CV đã tải lên */}
             {selectedApp.cv_url && (
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
@@ -417,7 +407,6 @@ export default function AdminApplications() {
               </div>
             )}
 
-            {/* CV trực tuyến */}
             {loadingResume && <div style={{ fontSize: '13px', color: '#64748b' }}>Đang tải CV trực tuyến...</div>}
             {onlineResume && !loadingResume && (
               <div>

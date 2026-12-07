@@ -4,7 +4,6 @@ const { authenticate, requireRole } = require('../middleware/auth');
 
 const router = express.Router();
 
-// GET /api/employers/company — Lấy hồ sơ công ty của NTD đang đăng nhập
 router.get('/company', authenticate, requireRole('employer'), async (req, res) => {
   try {
     const result = await pool.query(
@@ -26,7 +25,6 @@ router.get('/company', authenticate, requireRole('employer'), async (req, res) =
   }
 });
 
-// PUT /api/employers/company — Cập nhật hồ sơ công ty
 router.put('/company', authenticate, requireRole('employer'), async (req, res) => {
   try {
     const {
@@ -63,7 +61,6 @@ router.put('/company', authenticate, requireRole('employer'), async (req, res) =
   }
 });
 
-// GET /api/employers/dashboard — Dashboard thống kê
 router.get('/dashboard', authenticate, requireRole('employer'), async (req, res) => {
   try {
     const empRes = await pool.query(

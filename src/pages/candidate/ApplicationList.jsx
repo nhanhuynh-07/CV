@@ -64,7 +64,6 @@ export default function ApplicationList() {
 
   const { data: applications, loading, error, refetch } = useFetch(() => applicationsApi.getMy());
 
-  // Chọn đơn đầu tiên khi data load xong
   useEffect(() => {
     if (applications?.length > 0 && !selected) {
       setSelected(applications[0]);
@@ -89,7 +88,6 @@ export default function ApplicationList() {
 
   return (
     <div style={{ display: 'flex', gap: 'var(--spacing-6)' }}>
-      {/* LEFT */}
       <div style={{ width: 340, flexShrink: 0 }}>
         <div style={{ display: 'flex', gap: 'var(--spacing-1)', flexWrap: 'wrap', marginBottom: 'var(--spacing-4)' }}>
           {[
@@ -140,7 +138,6 @@ export default function ApplicationList() {
         )}
       </div>
 
-      {/* RIGHT */}
       {selected && (
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 'var(--spacing-5)' }}>
           <div className="card">

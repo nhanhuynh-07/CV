@@ -6,7 +6,7 @@ import { useApp } from '../../context/AppContext';
 
 export default function EmployerJobs() {
   const { addToast } = useApp();
-  const navigate = useNavigate(); // Đã thêm hook điều hướng
+  const navigate = useNavigate();
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('all');

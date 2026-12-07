@@ -28,7 +28,6 @@ const pageTitles = {
 export default function TopBar({ pathname }) {
   const location = useLocation();
   const navigate = useNavigate();
-  // 1. Lấy unreadNotificationsCount từ AppContext
   const { currentRole, unreadNotificationsCount = 0 } = useApp();
 
   const currentPath = pathname || location.pathname;
@@ -47,16 +46,13 @@ export default function TopBar({ pathname }) {
         {title}
       </h1>
 
-      {/* Divider */}
       <div style={{ width: 1, height: 22, background: 'var(--color-gray-200)', flexShrink: 0 }} />
 
-      {/* Search */}
       <div className="topbar-search">
         <Search className="topbar-search-icon" size={14} />
         <input type="text" placeholder="Tìm kiếm nhanh..." />
       </div>
 
-      {/* Actions */}
       <div className="topbar-actions">
         {currentRole === 'employer' && (
           <Link
@@ -68,7 +64,6 @@ export default function TopBar({ pathname }) {
           </Link>
         )}
 
-        {/* Nút Chuông Thông báo hiển thị con số thật */}
         <Link
           to={currentRole === 'candidate' ? '/notifications' : '/employer/notifications'}
           className="topbar-btn"
@@ -103,7 +98,6 @@ export default function TopBar({ pathname }) {
           )}
         </Link>
 
-        {/* Nút Đăng nhập / Đăng xuất */}
         {token ? (
           <button
             onClick={handleLogout}

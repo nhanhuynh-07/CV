@@ -10,7 +10,6 @@ function MatchCard({ match }) {
 
   return (
     <div className="card" style={{ position: 'relative', overflow: 'hidden' }}>
-      {/* Score accent bar */}
       <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 3, background: scoreColor, borderRadius: 'var(--radius-xl) var(--radius-xl) 0 0' }} />
 
       <div style={{ display: 'flex', gap: 'var(--spacing-4)', alignItems: 'flex-start', marginBottom: 'var(--spacing-4)', paddingTop: 'var(--spacing-2)' }}>
@@ -24,21 +23,18 @@ function MatchCard({ match }) {
             {match.job.location} · {formatSalary(match.job.salary_min, match.job.salary_max, match.job.salary_currency, match.job.salary_type)}
           </div>
         </div>
-        {/* Big Score */}
         <div style={{ textAlign: 'center', flexShrink: 0 }}>
           <div style={{ fontSize: '2rem', fontWeight: 800, color: scoreColor, lineHeight: 1 }}>{score}<span style={{ fontSize: '1rem' }}>%</span></div>
           <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-gray-400)' }}>phù hợp</div>
         </div>
       </div>
 
-      {/* Progress Bar */}
       <div style={{ marginBottom: 'var(--spacing-4)' }}>
         <div className="progress-bar">
           <div style={{ height: '100%', borderRadius: 'var(--radius-full)', background: scoreColor, width: `${score}%`, transition: 'width 0.8s ease' }} />
         </div>
       </div>
 
-      {/* Skill Breakdown */}
       <div className="grid-2" style={{ marginBottom: 'var(--spacing-4)' }}>
         <div>
           <div style={{ fontSize: 'var(--font-size-xs)', fontWeight: 600, color: 'var(--color-success)', marginBottom: 'var(--spacing-2)', display: 'flex', alignItems: 'center', gap: 4 }}>
@@ -75,7 +71,6 @@ function MatchCard({ match }) {
 export default function AIMatches() {
   return (
     <div>
-      {/* Header Banner */}
       <div className="card" style={{ marginBottom: 'var(--spacing-6)', background: 'linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%)', border: '1px solid var(--color-primary-subtle)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
           <div style={{ width: 52, height: 52, background: 'var(--color-primary)', borderRadius: 'var(--radius-xl)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>

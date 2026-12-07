@@ -4,12 +4,9 @@ const pool = require('../config/db');
 const { authenticate } = require('../middleware/auth');
 const router = express.Router();
 
-// Model AI nhanh và ổn định
 const AI_MODEL = 'gemini-3.5-flash-lite';
-const AI_TIMEOUT = 60000; // 60 giây
+const AI_TIMEOUT = 60000;
 
-// ======================== HELPER ========================
-// Gọi Gemini API với timeout và retry khi gặp lỗi tạm (503, 429...)
 function withTimeout(promise, ms) {
   return Promise.race([
     promise,
@@ -35,15 +32,11 @@ async function callGeminiWithRetry(model, prompt, maxRetries = 2) {
   }
 }
 
-// Trích xuất JSON hợp lệ từ response AI (có thể chứa markdown thừa)
 function extractJSON(text) {
-  // Bỏ markdown code block nếu có
   let cleaned = text.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
 
-  // Thử parse trực tiếp
   try { return JSON.parse(cleaned); } catch (_) {}
 
-  // Tìm mảng JSON [...] hoặc object {...}
   const arrayMatch = cleaned.match(/\[[\s\S]*\]/);
   if (arrayMatch) {
     try { return JSON.parse(arrayMatch[0]); } catch (_) {}
@@ -56,7 +49,6 @@ function extractJSON(text) {
   throw new SyntaxError('Không thể parse JSON từ AI response');
 }
 
-// ======================== SMART MATCH ========================
 router.post('/smart-match', async (req, res) => {
   try {
     const { candidateSkills } = req.body;
@@ -132,7 +124,6 @@ router.post('/smart-match', async (req, res) => {
   }
 });
 
-// ======================== SUGGEST ========================
 router.post('/suggest', async (req, res) => {
   try {
     const { skills, industry } = req.body;
@@ -197,7 +188,6 @@ router.post('/suggest', async (req, res) => {
   }
 });
 
-// ======================== REVIEW CV ========================
 router.post('/review-cv', authenticate, async (req, res) => {
   try {
     const { cv_content, target_job } = req.body;

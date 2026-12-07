@@ -44,7 +44,6 @@ export default function AdminReports() {
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
-        {/* Đơn ứng tuyển theo trạng thái */}
         <div className="card" style={{ padding: '20px' }}>
           <h3 style={{ margin: '0 0 14px', fontSize: '15px', color: '#0f172a', display: 'flex', alignItems: 'center', gap: 6 }}>
             <ClipboardList size={16} style={{ color: '#6366f1' }} /> Đơn ứng tuyển theo trạng thái
@@ -61,7 +60,6 @@ export default function AdminReports() {
           </div>
         </div>
 
-        {/* Tin tuyển dụng theo hình thức */}
         <div className="card" style={{ padding: '20px' }}>
           <h3 style={{ margin: '0 0 14px', fontSize: '15px', color: '#0f172a', display: 'flex', alignItems: 'center', gap: 6 }}>
             <Briefcase size={16} style={{ color: '#f59e0b' }} /> Tin theo loại hình công việc
@@ -78,7 +76,6 @@ export default function AdminReports() {
           </div>
         </div>
 
-        {/* Top doanh nghiệp đăng tuyển */}
         <div className="card" style={{ padding: '20px' }}>
           <h3 style={{ margin: '0 0 14px', fontSize: '15px', color: '#0f172a', display: 'flex', alignItems: 'center', gap: 6 }}>
             <Building2 size={16} style={{ color: '#10b981' }} /> Top Doanh nghiệp đăng tuyển

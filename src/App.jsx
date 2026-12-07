@@ -13,18 +13,15 @@ import AdminApplications from './pages/admin/AdminApplications';
 import AdminReports from './pages/admin/AdminReports';
 import AdminSettings from './pages/admin/AdminSettings';
 
-// Import trang Login
 import Login from './pages/Login';
 
-// Candidate Pages
 import CandidateDashboard from './pages/candidate/CandidateDashboard';
 import JobList from './pages/candidate/JobList';
 import ApplicationList from './pages/candidate/ApplicationList';
 import ResumeManager from './pages/candidate/ResumeManager';
-import AiMatching from './pages/candidate/AiMatching'; // Đã sửa tên file import
+import AiMatching from './pages/candidate/AiMatching';
 import Notifications from './pages/candidate/Notifications';
 
-// Employer Pages
 import EmployerDashboard from './pages/employer/EmployerDashboard';
 import EmployerJobs from './pages/employer/EmployerJobs';
 import EmployerApplications from './pages/employer/EmployerApplications';
@@ -33,7 +30,6 @@ import EditJob from './pages/employer/EditJob';
 
 import './index.css';
 
-// Component điều hướng thông minh cho trang chủ "/"
 function HomeRedirect() {
   const savedUser = JSON.parse(localStorage.getItem('user') || '{}');
   if (savedUser.role === 'admin') return <Navigate to="/admin" replace />;
@@ -51,10 +47,8 @@ function AppLayout() {
         <TopBar />
         <main className="page-content">
           <Routes>
-            {/* Trang chủ - Tự động điều hướng theo quyền */}
             <Route path="/" element={<HomeRedirect />} />
 
-            {/* Candidate Routes */}
             <Route path="/dashboard" element={<CandidateDashboard />} />
             <Route path="/jobs" element={<JobList />} />
             <Route path="/jobs/:id" element={<div className="card" style={{ padding: 24 }}><h2>Chi tiết công việc (Dành cho ứng viên) - Đang xây dựng</h2></div>} />
@@ -62,10 +56,9 @@ function AppLayout() {
             <Route path="/applications" element={<ApplicationList />} />
             <Route path="/resumes" element={<ResumeManager />} />
             <Route path="/resume" element={<ResumeManager />} />
-            <Route path="/ai-matches" element={<AiMatching />} /> {/* Đã sửa component */}
+            <Route path="/ai-matches" element={<AiMatching />} />
             <Route path="/notifications" element={<Notifications />} />
 
-            {/* Employer Routes */}
             <Route path="/employer" element={<EmployerDashboard />} />
             <Route path="/employer/dashboard" element={<EmployerDashboard />} />
             <Route path="/employer/jobs" element={<EmployerJobs />} />
@@ -75,7 +68,6 @@ function AppLayout() {
             <Route path="/employer/notifications" element={<EmployerNotifications />} />
             <Route path="/employer/company" element={<CompanyProfile />} />
 
-            {/* Admin Routes */}
             <Route path="/admin" element={<AdminDashboard />} />
             <Route path="/admin/users" element={<AdminUsers />} />
             <Route path="/admin/companies" element={<AdminCompanies />} />
@@ -84,7 +76,6 @@ function AppLayout() {
             <Route path="/admin/reports" element={<AdminReports />} />
             <Route path="/admin/settings" element={<AdminSettings />} />
 
-            {/* Fallback Route */}
             <Route path="*" element={<HomeRedirect />} />
           </Routes>
         </main>
@@ -99,10 +90,8 @@ function App() {
     <AppProvider>
       <BrowserRouter>
         <Routes>
-          {/* Tuyến đường Đăng nhập */}
           <Route path="/login" element={<Login />} />
 
-          {/* Toàn bộ các trang còn lại qua AppLayout */}
           <Route path="/*" element={<AppLayout />} />
         </Routes>
       </BrowserRouter>

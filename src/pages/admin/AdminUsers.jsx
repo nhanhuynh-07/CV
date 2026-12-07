@@ -71,7 +71,6 @@ export default function AdminUsers() {
 
     return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            {/* Header */}
             <div className="card" style={{ padding: '20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <div>
                     <h2 style={{ margin: 0, fontSize: '20px', color: '#0f172a' }}>Quản lý Người dùng</h2>
@@ -84,7 +83,6 @@ export default function AdminUsers() {
                 </button>
             </div>
 
-            {/* Filter Bar */}
             <div className="card" style={{ padding: '16px', display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
                 <div style={{ position: 'relative', flex: 1, minWidth: 220 }}>
                     <Search size={16} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />
@@ -104,7 +102,6 @@ export default function AdminUsers() {
                 </select>
             </div>
 
-            {/* Table */}
             <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
                 <div style={{ overflowX: 'auto' }}>
                     <table style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -199,7 +196,6 @@ export default function AdminUsers() {
                     </table>
                 </div>
 
-                {/* Pagination */}
                 {pagination.totalPages > 1 && (
                     <div style={{ padding: '12px 16px', borderTop: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <span style={{ fontSize: '13px', color: '#64748b' }}>
@@ -221,7 +217,6 @@ export default function AdminUsers() {
                 )}
             </div>
 
-            {/* Modal Tạo Người Dùng */}
             {showModal && (
                 <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(4px)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
                     <div className="card" style={{ width: '100%', maxWidth: 460, padding: '24px' }}>

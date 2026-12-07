@@ -19,7 +19,6 @@ export default function Notifications() {
   const { data: notifs, loading, error, refetch } = useFetch(() => notificationsApi.getAll());
   const [localNotifs, setLocalNotifs] = useState(null);
 
-  // Dùng localNotifs nếu đã update locally, ngược lại dùng từ API
   const displayNotifs = localNotifs ?? notifs ?? [];
   const unreadCount = displayNotifs.filter(n => !n.is_read).length;
 
@@ -46,9 +45,7 @@ export default function Notifications() {
     } catch (_) {}
   };
 
-  // Đồng bộ khi data từ API về
   if (notifs && localNotifs === null) {
-    // chỉ dùng notifs trực tiếp lần đầu
   }
 
   if (loading) return <LoadingSpinner text="Đang tải thông báo..." />;

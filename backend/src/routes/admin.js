@@ -5,12 +5,8 @@ const { authenticate, requireRole } = require('../middleware/auth');
 
 const router = express.Router();
 
-// Tất cả routes admin đều cần authenticate + requireRole('admin')
 router.use(authenticate, requireRole('admin'));
 
-// ==========================================================
-// GET /api/admin/stats — Thống kê tổng quan
-// ==========================================================
 router.get('/stats', async (req, res) => {
   try {
     const [
@@ -57,9 +53,6 @@ router.get('/stats', async (req, res) => {
   }
 });
 
-// ==========================================================
-// GET /api/admin/users — Danh sach nguoi dung
-// ==========================================================
 router.get('/users', async (req, res) => {
   try {
     const { search = '', role = '', page = 1, limit = 15 } = req.query;
@@ -114,9 +107,6 @@ router.get('/users', async (req, res) => {
   }
 });
 
-// ==========================================================
-// POST /api/admin/users — Tao nguoi dung moi
-// ==========================================================
 router.post('/users', async (req, res) => {
   try {
     const { email, password, role = 'candidate', full_name, company_name } = req.body;
@@ -149,9 +139,6 @@ router.post('/users', async (req, res) => {
   }
 });
 
-// ==========================================================
-// PUT /api/admin/users/:id — Cap nhat trang thai user
-// ==========================================================
 router.put('/users/:id', async (req, res) => {
   try {
     const { id } = req.params;
@@ -183,9 +170,6 @@ router.put('/users/:id', async (req, res) => {
   }
 });
 
-// ==========================================================
-// DELETE /api/admin/users/:id — Xoa nguoi dung
-// ==========================================================
 router.delete('/users/:id', async (req, res) => {
   try {
     const { id } = req.params;
@@ -200,9 +184,6 @@ router.delete('/users/:id', async (req, res) => {
   }
 });
 
-// ==========================================================
-// GET /api/admin/companies — Danh sach nha tuyen dung / cong ty
-// ==========================================================
 router.get('/companies', async (req, res) => {
   try {
     const { search = '', verified = '', active = '', page = 1, limit = 15 } = req.query;
@@ -263,9 +244,6 @@ router.get('/companies', async (req, res) => {
   }
 });
 
-// ==========================================================
-// PUT /api/admin/companies/:id — Duyet / khoa / cap nhat nha tuyen dung
-// ==========================================================
 router.put('/companies/:id', async (req, res) => {
   try {
     const { id } = req.params;
@@ -321,9 +299,6 @@ router.put('/companies/:id', async (req, res) => {
   }
 });
 
-// ==========================================================
-// DELETE /api/admin/companies/:id — Xoa nha tuyen dung
-// ==========================================================
 router.delete('/companies/:id', async (req, res) => {
   try {
     const existing = await pool.query('SELECT user_id FROM employers WHERE id = $1', [req.params.id]);
@@ -338,9 +313,6 @@ router.delete('/companies/:id', async (req, res) => {
   }
 });
 
-// ==========================================================
-// GET /api/admin/applications — Tat ca don ung tuyen
-// ==========================================================
 router.get('/applications', async (req, res) => {
   try {
     const { search = '', status = '', employer_id = '', page = 1, limit = 15 } = req.query;
@@ -419,9 +391,6 @@ router.get('/applications', async (req, res) => {
   }
 });
 
-// ==========================================================
-// PUT /api/admin/applications/:id — Cap nhat trang thai don ung tuyen
-// ==========================================================
 router.put('/applications/:id', async (req, res) => {
   try {
     const { status } = req.body;
@@ -474,9 +443,6 @@ router.put('/applications/:id', async (req, res) => {
   }
 });
 
-// ==========================================================
-// DELETE /api/admin/applications/:id — Xoa don ung tuyen
-// ==========================================================
 router.delete('/applications/:id', async (req, res) => {
   try {
     const result = await pool.query('DELETE FROM applications WHERE id = $1 RETURNING id', [req.params.id]);
@@ -490,9 +456,6 @@ router.delete('/applications/:id', async (req, res) => {
   }
 });
 
-// ==========================================================
-// GET /api/admin/jobs — Tat ca tin tuyen dung
-// ==========================================================
 router.get('/jobs', async (req, res) => {
   try {
     const { search = '', status = '', employer_id = '', page = 1, limit = 15 } = req.query;
@@ -553,9 +516,6 @@ router.get('/jobs', async (req, res) => {
   }
 });
 
-// ==========================================================
-// PUT /api/admin/jobs/:id — Cap nhat trang thai tin
-// ==========================================================
 router.put('/jobs/:id', async (req, res) => {
   try {
     const { id } = req.params;
@@ -574,9 +534,6 @@ router.put('/jobs/:id', async (req, res) => {
   }
 });
 
-// ==========================================================
-// DELETE /api/admin/jobs/:id — Xoa tin tuyen dung
-// ==========================================================
 router.delete('/jobs/:id', async (req, res) => {
   try {
     await pool.query('DELETE FROM jobs WHERE id = $1', [req.params.id]);
@@ -587,9 +544,6 @@ router.delete('/jobs/:id', async (req, res) => {
   }
 });
 
-// ==========================================================
-// GET /api/admin/reports — Bao cao thong ke
-// ==========================================================
 router.get('/reports', async (req, res) => {
   try {
     const [dailyUsers, dailyJobs, dailyApps, jobsByType, jobsByIndustry, appsByStatus, topCompanies] = await Promise.all([

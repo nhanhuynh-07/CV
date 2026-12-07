@@ -7,12 +7,11 @@ const pool = new Pool({
   database: process.env.DB_NAME || 'job_portal',
   user: process.env.DB_USER || 'postgres',
   password: process.env.DB_PASSWORD,
-  max: 20,               // Tối đa 20 kết nối đồng thời
+  max: 20,
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 2000,
 });
 
-// Kiểm tra kết nối khi khởi động
 pool.on('connect', () => {
   console.log('✅ Kết nối PostgreSQL thành công');
 });

@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Save, Loader2, Tag, Plus, ImagePlus, X, Building2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
-// Danh sách ngành nghề đồng bộ 100% với trang CV của Ứng viên
 const INDUSTRIES = [
     'Công nghệ thông tin / Phần mềm',
     'Thiết kế đồ họa / UI-UX',
@@ -17,7 +16,6 @@ const INDUSTRIES = [
     'Ngành nghề khác'
 ];
 
-// Danh sách tỉnh thành đồng bộ với trang Tìm việc làm của Ứng viên
 const PROVINCES = [
     'TP. Hồ Chí Minh',
     'Hà Nội',
@@ -58,7 +56,6 @@ export default function NewJob() {
     const [tagInput, setTagInput] = useState('');
     const [submitting, setSubmitting] = useState(false);
 
-    // State cho logo upload
     const [logoFile, setLogoFile] = useState(null);
     const [logoPreview, setLogoPreview] = useState(null);
     const [uploadingLogo, setUploadingLogo] = useState(false);
@@ -88,7 +85,6 @@ export default function NewJob() {
         setFormData(prev => ({ ...prev, [name]: value }));
     };
 
-    // Thêm tag kỹ năng
     const handleAddTag = (e) => {
         if (e.key === 'Enter' || e.type === 'click') {
             e.preventDefault();
@@ -103,7 +99,6 @@ export default function NewJob() {
         }
     };
 
-    // Xóa tag kỹ năng
     const handleRemoveTag = (tagToRemove) => {
         setFormData(prev => ({
             ...prev,
@@ -126,7 +121,6 @@ export default function NewJob() {
         const token = localStorage.getItem('token');
 
         try {
-            // Upload logo trước nếu có ảnh mới
             if (logoFile) {
                 setUploadingLogo(true);
                 const logoFormData = new FormData();
@@ -189,7 +183,6 @@ export default function NewJob() {
 
                 <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
 
-                    {/* === LOGO CÔNG TY === */}
                     <div style={{
                         padding: '20px',
                         background: 'linear-gradient(135deg, #f0f4ff 0%, #faf5ff 100%)',
@@ -202,7 +195,6 @@ export default function NewJob() {
                         </label>
 
                         <div style={{ display: 'flex', alignItems: 'flex-start', gap: '20px', flexWrap: 'wrap' }}>
-                            {/* Preview ảnh */}
                             <div style={{
                                 width: 110,
                                 height: 110,
@@ -253,7 +245,6 @@ export default function NewJob() {
                                 )}
                             </div>
 
-                            {/* Nút upload và hướng dẫn */}
                             <div style={{ flex: 1, minWidth: 200 }}>
                                 <input
                                     ref={logoInputRef}
@@ -304,7 +295,6 @@ export default function NewJob() {
                         </div>
                     </div>
 
-                    {/* Tiêu đề công việc */}
                     <div>
                         <label style={{ display: 'block', fontWeight: 600, marginBottom: '6px' }}>Tiêu đề công việc *</label>
                         <input
@@ -319,7 +309,6 @@ export default function NewJob() {
                         />
                     </div>
 
-                    {/* KHỐI LĨNH VỰC NGÀNH NGHỀ & TAGS ĐỂ ĐỀ XUẤT CHO ỨNG VIÊN */}
                     <div style={{
                         padding: '16px',
                         background: '#f8fafc',
@@ -403,7 +392,6 @@ export default function NewJob() {
                         </div>
                     </div>
 
-                    {/* Địa điểm & Hạn nộp */}
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                         <div>
                             <label style={{ display: 'block', fontWeight: 600, marginBottom: '6px' }}>Địa điểm làm việc *</label>
@@ -435,7 +423,6 @@ export default function NewJob() {
                         </div>
                     </div>
 
-                    {/* Mức lương */}
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '16px' }}>
                         <div>
                             <label style={{ display: 'block', fontWeight: 600, marginBottom: '6px' }}>Lương tối thiểu</label>
@@ -478,7 +465,6 @@ export default function NewJob() {
                         </div>
                     </div>
 
-                    {/* Hình thức & Cấp bậc */}
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                         <div>
                             <label style={{ display: 'block', fontWeight: 600, marginBottom: '6px' }}>Hình thức làm việc</label>
@@ -515,7 +501,6 @@ export default function NewJob() {
                         </div>
                     </div>
 
-                    {/* Mô tả & Yêu cầu */}
                     <div>
                         <label style={{ display: 'block', fontWeight: 600, marginBottom: '6px' }}>Mô tả công việc</label>
                         <textarea
@@ -542,7 +527,6 @@ export default function NewJob() {
                         />
                     </div>
 
-                    {/* Nút hành động */}
                     <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', marginTop: '12px' }}>
                         <button
                             type="button"

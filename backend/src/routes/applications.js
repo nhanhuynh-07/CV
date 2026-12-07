@@ -59,9 +59,9 @@ router.post('/', authenticate, requireRole('candidate'), upload.single('cv'), as
     `, [job_id, candidate_id, cover_letter, cv_url, candidate_email, candidate_phone]);
 
     const employerUserRes = await pool.query(`
-      SELECT e.user_id, j.title 
-      FROM jobs j 
-      JOIN employers e ON j.employer_id = e.id 
+      SELECT e.user_id, j.title
+      FROM jobs j
+      JOIN employers e ON j.employer_id = e.id
       WHERE j.id = $1
     `, [job_id]);
 
@@ -130,16 +130,16 @@ router.get('/employer', authenticate, requireRole('employer'), async (req, res) 
         u.email,
         COALESCE(
           (
-            SELECT r.id 
-            FROM resumes r 
-            WHERE r.candidate_id = c.id 
-            ORDER BY r.is_primary DESC, r.created_at DESC 
+            SELECT r.id
+            FROM resumes r
+            WHERE r.candidate_id = c.id
+            ORDER BY r.is_primary DESC, r.created_at DESC
             LIMIT 1
           ),
           (
-            SELECT r.id 
-            FROM resumes r 
-            ORDER BY r.created_at DESC 
+            SELECT r.id
+            FROM resumes r
+            ORDER BY r.created_at DESC
             LIMIT 1
           )
         ) AS primary_resume_id
@@ -168,7 +168,6 @@ router.patch('/:id/status', authenticate, requireRole('employer', 'admin', 'cand
       return res.status(400).json({ error: 'Trạng thái không hợp lệ.' });
     }
 
-    // Candidate chỉ được rút đơn (withdrawn) của chính mình
     if (req.user.role === 'candidate') {
       if (status !== 'withdrawn') {
         return res.status(403).json({ error: 'Bạn chỉ có thể rút đơn ứng tuyển.' });
@@ -194,7 +193,7 @@ router.patch('/:id/status', authenticate, requireRole('employer', 'admin', 'cand
     const application = result.rows[0];
 
     const candUserRes = await pool.query(`
-      SELECT c.user_id, j.title 
+      SELECT c.user_id, j.title
       FROM applications a
       JOIN candidates c ON a.candidate_id = c.id
       JOIN jobs j ON a.job_id = j.id

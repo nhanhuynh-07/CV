@@ -1,7 +1,3 @@
-// ============================================================
-// MOCK DATA - Based on PostgreSQL Schema
-// ============================================================
-
 export const mockIndustries = [
   { id: 1, name: 'Công nghệ thông tin', slug: 'cong-nghe-thong-tin' },
   { id: 2, name: 'Tài chính - Ngân hàng', slug: 'tai-chinh-ngan-hang' },
@@ -205,7 +201,6 @@ export const mockNotifications = [
   { id: 4, title: 'Việc làm mới phù hợp', message: 'Có 3 công việc mới phù hợp với profile của bạn. Xem ngay!', type: 'new_match', is_read: true, created_at: '2026-10-08T08:00:00' },
 ];
 
-// ---- Employer mock data ----
 export const mockEmployerStats = {
   total_jobs: 5,
   total_applications: 118,
@@ -241,7 +236,6 @@ export const mockEmployerApplications = [
   },
 ];
 
-// ---- Admin mock data ----
 export const mockAdminStats = {
   total_users: 4821,
   total_candidates: 3654,

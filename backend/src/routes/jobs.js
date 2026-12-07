@@ -7,7 +7,6 @@ const fs = require('fs');
 
 const router = express.Router();
 
-// Cấu hình multer để upload logo công ty
 const logoStorage = multer.diskStorage({
   destination: (req, file, cb) => {
     const dir = path.join(__dirname, '../../uploads/logos');
@@ -22,7 +21,7 @@ const logoStorage = multer.diskStorage({
 
 const logoUpload = multer({
   storage: logoStorage,
-  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB
+  limits: { fileSize: 5 * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
     const allowed = /jpeg|jpg|png|gif|webp|svg/;
     const ext = allowed.test(path.extname(file.originalname).toLowerCase());
@@ -32,9 +31,6 @@ const logoUpload = multer({
   }
 });
 
-// ==========================================================
-// 1. GET /api/jobs — Lấy danh sách việc làm
-// ==========================================================
 router.get('/', async (req, res) => {
   try {
     const {
@@ -113,14 +109,10 @@ router.get('/', async (req, res) => {
   }
 });
 
-// ==========================================================
-// 2. GET /api/jobs/:id — Lấy chi tiết 1 việc làm
-// ==========================================================
 router.get('/:id', async (req, res) => {
   try {
     const { id } = req.params;
 
-    // Tăng lượt xem
     await pool.query('UPDATE jobs SET views_count = views_count + 1 WHERE id = $1', [id]);
 
     const result = await pool.query(`
@@ -144,21 +136,18 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// ==========================================================
-// 3. POST /api/jobs — Đăng tin tuyển dụng mới
-// ==========================================================
 router.post('/', authenticate, requireRole('employer'), async (req, res) => {
   try {
     const {
       title, description, requirements, benefits,
-      location, salary_min, salary_max, salary_currency, // Đã đổi thành salary_currency
+      location, salary_min, salary_max, salary_currency,
       job_type, experience_level, expires_at,
       industry, skills_tags
     } = req.body;
 
     const empRes = await pool.query('SELECT id FROM employers WHERE user_id = $1', [req.user.id]);
     const employer_id = empRes.rows[0]?.id;
-    
+
     if (!employer_id) {
       return res.status(403).json({ error: 'Không tìm thấy thông tin nhà tuyển dụng.' });
     }
@@ -174,19 +163,19 @@ router.post('/', authenticate, requireRole('employer'), async (req, res) => {
       ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14::text[], 'active')
       RETURNING *
     `, [
-      employer_id, 
-      title, 
-      description, 
-      requirements, 
+      employer_id,
+      title,
+      description,
+      requirements,
       benefits,
-      location, 
-      salary_min ? Number(salary_min) : null, 
-      salary_max ? Number(salary_max) : null, 
-      salary_currency || 'VND', // Sử dụng đúng tên cột
-      job_type || 'full_time', 
-      experience_level || 'mid', 
+      location,
+      salary_min ? Number(salary_min) : null,
+      salary_max ? Number(salary_max) : null,
+      salary_currency || 'VND',
+      job_type || 'full_time',
+      experience_level || 'mid',
       expires_at || null,
-      industry || null, 
+      industry || null,
       tagsArray
     ]);
 
@@ -197,15 +186,12 @@ router.post('/', authenticate, requireRole('employer'), async (req, res) => {
   }
 });
 
-// ==========================================================
-// 4. PUT /api/jobs/:id — Cập nhật tin tuyển dụng
-// ==========================================================
 router.put('/:id', authenticate, requireRole('employer'), async (req, res) => {
   try {
     const { id } = req.params;
     const {
       title, description, requirements, benefits,
-      location, job_type, salary_min, salary_max, salary_currency, // Đã thêm salary_currency
+      location, job_type, salary_min, salary_max, salary_currency,
       experience_level, expires_at, status,
       industry, skills_tags
     } = req.body;
@@ -238,9 +224,6 @@ router.put('/:id', authenticate, requireRole('employer'), async (req, res) => {
   }
 });
 
-// ==========================================================
-// 5. DELETE /api/jobs/:id — Xóa tin tuyển dụng
-// ==========================================================
 router.delete('/:id', authenticate, requireRole('employer', 'admin'), async (req, res) => {
   try {
     await pool.query('DELETE FROM jobs WHERE id = $1', [req.params.id]);
@@ -251,9 +234,6 @@ router.delete('/:id', authenticate, requireRole('employer', 'admin'), async (req
   }
 });
 
-// ==========================================================
-// 6. POST /api/jobs/upload-logo — Upload logo công ty
-// ==========================================================
 router.post('/upload-logo', authenticate, requireRole('employer'), logoUpload.single('logo'), async (req, res) => {
   try {
     if (!req.file) {
@@ -262,7 +242,6 @@ router.post('/upload-logo', authenticate, requireRole('employer'), logoUpload.si
 
     const logoUrl = `/uploads/logos/${req.file.filename}`;
 
-    // Cập nhật logo_url trong bảng employers
     const result = await pool.query(
       'UPDATE employers SET logo_url = $1 WHERE user_id = $2 RETURNING logo_url',
       [logoUrl, req.user.id]
